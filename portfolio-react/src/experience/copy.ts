@@ -122,8 +122,8 @@ export const COPY: Record<Lang, Copy> = {
       title: 'GÖREVLER', sub: '// 02 · GÖREV SEÇ', detailLabel: 'Görev ayrıntısı',
       list: [
         {
-          id: 'gamachine', title: 'Gamachine', titleLang: 'en', kind: 'AI OYUN STÜDYOSU · AMİRAL GEMİSİ', status: 'SIZMA SÜRÜYOR (v4)',
-          text: "Unity için yapay zeka oyun stüdyosu. Claude Code, Codex, Antigravity, Copilot, Cursor ve OpenCode'u tek masaüstü uygulamasında çalıştırıyor; Unity Editor'ü MCP üzerinden canlı yönetiyor. Son sürüm v3.2. Şu an v4'ü yazıyorum.",
+          id: 'gamachine', title: 'Gamachine', titleLang: 'en', kind: 'AI OYUN STÜDYOSU · AMİRAL GEMİSİ', status: 'GÖREV TAMAMLANDI (v4)',
+          text: "Unity için yapay zeka oyun stüdyosu. Claude Code, Codex, Antigravity, Copilot, Cursor ve OpenCode'u tek masaüstü uygulamasında çalıştırıyor; Unity Editor'ü MCP üzerinden canlı yönetiyor. Son sürüm v4.0.",
           tech: GAMACHINE_TECH,
           links: [{ label: 'İNDİR', href: 'https://github.com/BurakErdemci/gamachine/releases' }, { label: 'KODU GÖR', href: REPO('gamachine') }],
           media: { kind: 'loop', src: '/media/gamachine-loop.webp', poster: '/media/gamachine-still.webp', label: '// v4 FRAGMANI', alt: 'Gamachine v4 fragmanından görüntü' },
@@ -258,8 +258,8 @@ export const COPY: Record<Lang, Copy> = {
       title: 'MISSIONS', sub: '// 02 · SELECT A MISSION', detailLabel: 'Mission details',
       list: [
         {
-          id: 'gamachine', title: 'Gamachine', titleLang: 'en', kind: 'AI GAME STUDIO · FLAGSHIP', status: 'INFILTRATION ONGOING (v4)',
-          text: "An AI game studio for Unity. It runs Claude Code, Codex, Antigravity, Copilot, Cursor and OpenCode in one desktop app and drives the Unity Editor live over MCP. Latest release v3.2. I'm building v4 now.",
+          id: 'gamachine', title: 'Gamachine', titleLang: 'en', kind: 'AI GAME STUDIO · FLAGSHIP', status: 'MISSION COMPLETE (v4)',
+          text: "An AI game studio for Unity. It runs Claude Code, Codex, Antigravity, Copilot, Cursor and OpenCode in one desktop app and drives the Unity Editor live over MCP. Latest release v4.0.",
           tech: GAMACHINE_TECH,
           links: [{ label: 'DOWNLOAD', href: 'https://github.com/BurakErdemci/gamachine/releases' }, { label: 'VIEW CODE', href: REPO('gamachine') }],
           media: { kind: 'loop', src: '/media/gamachine-loop.webp', poster: '/media/gamachine-still.webp', label: '// v4 TRAILER', alt: 'Footage from the Gamachine v4 trailer' },
