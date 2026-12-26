@@ -1,0 +1,146 @@
+body{overscroll-behavior:none}
+#film{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scroll{height:1800vh}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{position:fixed;z-index:3;top:max(18px,env(safe-area-inset-top));right:22px;display:flex;gap:4px}
+nav button{font-family:Archivo,sans-serif;font-weight:600;font-size:max(13px,calc(var(--t)*.52));line-height:1;font-variation-settings:"wdth" 112;letter-spacing:.045em;color:var(--bone);background:var(--ink);border:0;padding:0 1.15em;height:max(44px,3.05em);box-shadow:inset 0 0 0 1.5px #4B4B50;cursor:pointer;transition:background .18s,color .18s}
+nav button:hover{background:var(--bone);color:var(--ink)}
+#cv{position:fixed;inset:calc(max(18px,env(safe-area-inset-top)) + max(44px,calc(var(--t)*1.59)) + 6px) 22px auto auto;margin:0;padding:0;border:0;background:none;overflow:visible}
+#cv:popover-open{display:grid;gap:4px}
+#cv a{display:flex;justify-content:space-between;align-items:baseline;gap:1.6em;padding:.55em .75em;font:400 max(24px,calc(var(--t)*.95))/1.15 Anton,sans-serif;color:var(--ink);background:var(--bone);text-decoration:none;box-shadow:inset 0 0 0 2px var(--ink)}
+#cv a:hover{background:var(--ink);color:var(--bone);box-shadow:inset 0 0 0 2px var(--bone)}
+#cv small{font:600 max(13px,calc(var(--t)*.42))/1 Archivo,sans-serif}
+.tall #cv{right:14px}
+/* One width for the two words it mostly says, so nothing in the row moves when it is pressed. */
+#ses{display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:.6em;min-width:8.9em}
+#ses svg{height:.95em;width:auto;flex:none;fill:currentColor}
+#ses .w,#ses[data-face=on] .x,#ses[data-face=warn] .x{display:none}
+#ses[data-face=on] .w,#ses[data-face=warn] .w{display:inline}
+#ses[data-face=locked]{background:var(--bone);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#ses[data-face=warn]{background:var(--red);color:var(--bone);box-shadow:inset 0 0 0 2px var(--ink)}
+#ses[data-face=locked]:hover,#ses[data-face=warn]:hover{background:var(--ink);color:var(--bone)}
+/* Where the row is full it is a key with a speaker on it, square like a key. The words of the warning are in the picture itself (warning.css). */
+#ses i{display:none}
+@media (max-width:1399px){
+#ses{position:relative;min-width:0;width:max(44px,3.05em);aspect-ratio:1;padding:0}
+#ses svg{height:1.5em}
+#ses span{display:none}
+#ses[data-face=on]{box-shadow:inset 0 0 0 1.5px #4B4B50,inset 0 -5px 0 var(--red)}
+#ses[data-face=on]:hover{background:var(--bone)}
+#ses[data-face=locked] i{display:block;position:absolute;right:6px;top:6px;width:9px;height:9px;background:var(--red)}
+}
+nav .menu{background:var(--bone);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+nav .menu:hover{background:var(--ink);color:var(--bone)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bone)}
+.lede{position:fixed;z-index:1;inset:0;pointer-events:none;color:var(--bone);font-family:Anton;line-height:0;white-space:nowrap}
+.lede span{position:absolute;left:var(--lx);top:0}
+.lede .who{left:var(--nx);color:var(--ink);font-size:var(--l0);letter-spacing:.0172em;transform:translateY(var(--y0))}.lede b{position:absolute;left:0;top:var(--yj);font:680 var(--lj)/0 Archivo;letter-spacing:0}
+.lede .l1{font-size:var(--l1);letter-spacing:.0155em;transform:translateY(var(--y1))}.lede .l2{font-size:var(--l2);letter-spacing:.0172em;transform:translateY(var(--y2))}.lede .l3{font-size:var(--l3);transform:translateY(var(--y3))}
+/* Drawn now, and still here for everybody who reads the page without its picture. */
+.drawn .lede{opacity:0}
+#start{position:fixed;z-index:1;left:0;top:0;border:0;padding:0;background:none;cursor:pointer}
+.pick{position:fixed;z-index:1;left:0;top:0;border:0;padding:0;background:none;cursor:pointer}
+/* Cut to the shape of its cap, so the ring has to lie inside. */
+.pick:focus-visible{outline:0;box-shadow:none;background:var(--ring) 0 0/100% 100% no-repeat}
+#gama,#pop{position:fixed;z-index:2;left:var(--gx);top:var(--gy);width:var(--gw);visibility:hidden;pointer-events:none}
+#pop{left:var(--px);top:var(--py);width:var(--pw)}
+#gama a,#pop a{pointer-events:auto}
+.ln{display:block;white-space:nowrap}
+#gama p,#pop p{font-weight:620;font-size:var(--t);line-height:1.36;letter-spacing:-.008em;text-wrap:pretty}
+#gama .vesper{margin-top:.6em;font-weight:720}
+.acts{margin-top:calc(var(--u)*1.35)}
+.acts>div{display:flex;gap:6px;flex-wrap:wrap}
+#gama a,#pop a{font-family:Archivo,sans-serif;font-weight:700;font-size:max(16px,calc(var(--t)*.64));line-height:1;font-variation-settings:"wdth" 112;letter-spacing:.03em;text-decoration:none;color:var(--ink);display:grid;place-items:center;min-height:max(48px,2.95em);padding:0 1.5em;box-shadow:inset 0 0 0 max(3px,.16em) var(--ink);transition:background .18s,color .18s}
+#gama a.go,#pop a.go{background:var(--red);color:var(--bone);box-shadow:none}
+#gama a:hover,#pop a:hover{background:var(--ink);color:var(--bone)}
+.tall nav{right:14px;left:14px;justify-content:flex-end}
+.tall nav button{font-size:13px;padding:0 .95em}
+.tall #gama p,.tall #pop p{font-size:clamp(20px,5.6vw,26px);line-height:1.34}
+.tall .acts{margin-top:22px}
+.tall #gama .acts a{white-space:nowrap}
+.tall #gama a,.tall #pop a{font-size:16px;min-height:58px;padding:0 1.1em;flex:1}
+#pop a{white-space:nowrap}
+#pop .acts>div{flex-direction:column;align-items:flex-start}
+/* The code is cut from the same paper: a white leaf with an inked edge, quiet zone included. */
+.qr{display:block;width:clamp(112px,min(10vw,17vh),240px);height:auto;margin-top:calc(var(--u)*1.5);outline:3px solid var(--ink);outline-offset:-1px}
+.tall .qr{display:none}
+.tall #pop a{width:100%;min-height:52px}
+@media (hover:none) and (pointer:coarse){.qr{display:none}}
+/* Laid out at the size it has at 1440 wide; the pin scales it with the board, so it grows with the window like the city. */
+.board{position:fixed;z-index:2;left:0;top:0;visibility:hidden;pointer-events:none;transform-origin:0 0;display:flex;flex-direction:column;justify-content:center;gap:14px;color:var(--ink)}
+.board p{font-weight:640;font-size:23px;line-height:1.32;letter-spacing:-.008em;text-wrap:balance}
+.board .acts{display:flex;gap:8px;margin:0}
+.board a{pointer-events:auto;font-weight:720;font-size:19px;line-height:1;font-variation-settings:"wdth" 112;letter-spacing:.03em;text-decoration:none;color:var(--c,var(--ink));display:grid;place-items:center;min-height:48px;padding:0 1.5em;box-shadow:inset 0 0 0 3px var(--c,var(--ink));transition:background .18s,color .18s;white-space:nowrap}
+.board.down{opacity:0}.board.down a{pointer-events:none}
+.board a.go{background:var(--c,var(--ink));color:var(--k,var(--bone))}
+.board a:hover{background:var(--h,var(--red));color:var(--hk,var(--bone));box-shadow:none}
+#klip{color:var(--bone);text-align:center;align-items:center}
+#klip-w{color:var(--bone);--c:var(--bone);--k:#0A0A0A;--h:var(--red);--hk:var(--bone);padding:0 20px;gap:12px}
+#klip-w .acts{align-self:flex-start}
+#klip-m{color:#fff;--c:#fff;--k:#0A0A0A;--h:#FF45B8;--hk:#0A0A0A;align-items:center;text-align:center}
+#klip-s{color:#0E1533;--c:#0E1533;--k:#F5CE4B;--h:#F9F5EA;--hk:#0E1533;padding:0 18px 10px}
+#klip-s .acts{flex-direction:column;align-items:stretch}
+#klip-v{color:#0A0806;--c:#0A0806;--k:#FBE9C0;--h:#8B3CF0;--hk:#fff}
+.tall .board.board{left:0;right:0;top:auto;bottom:0;width:auto!important;height:auto!important;padding:20px 22px max(22px,env(safe-area-inset-bottom));align-items:stretch;text-align:left}
+.tall .board p{font-size:clamp(20px,5.4vw,26px)}
+.tall .board.board .acts{flex-direction:row}
+.tall .board a{flex:1;font-size:16px;min-height:52px}
+.tall #klip-s{padding:20px 22px max(22px,env(safe-area-inset-bottom))}.tall #klip-s .acts{flex-direction:row}
+.tall #klip{background:var(--red)}.tall #klip-w{padding:20px 22px max(22px,env(safe-area-inset-bottom));background:#0A0A0A;box-shadow:0 -5px 0 var(--red)}.tall #klip-w .acts{align-self:stretch}.tall #klip-m{background:#0A0A0A}.tall #klip-s{background:#F5CE4B}.tall #klip-v{background:#FDF1D4;box-shadow:0 -4px 0 #0A0806}
+/* Only when the sheet cannot hold the words and actions, give them the full width. */
+.no-code .qr,.reader .qr {display:none}
+#gama.reader,#pop.reader {
+  top:auto;bottom:0;left:0;width:100%;padding:16px 5% max(16px,env(safe-area-inset-bottom));
+  background:var(--bone);border-top:3px solid;pointer-events:auto;
+  max-height:calc(100dvh - 74px);overflow-y:auto;overscroll-behavior:contain;
+}
+#gama.reader p,#pop.reader p {font-size:18px;line-height:1.25}
+.reader .acts {margin-top:12px}
+#pop.reader .acts>div {flex-direction:row;align-items:stretch}
+#gama.reader a,#pop.reader a {min-height:44px;padding:.5em .8em;white-space:normal;text-align:center;font-size:15px}
+@media(max-width:610px), (max-height:350px) {
+  .reader h2.sr {position:static;clip-path:none;width:auto;height:auto;font:400 28px/1.25 Anton,sans-serif;margin-bottom:6px}
+}
+@media(max-width:365px) {
+  .tall nav button {padding-inline:.45em}
+  .tall #pop a {white-space:normal;padding:.55em .65em;text-align:center}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  html:not(.frozen) #final form i{animation:waiting 1.2s steps(1) infinite}
+  @keyframes waiting{70%{opacity:.25}}
+}
+:lang(en).tall #gama .acts a {padding-inline:.55em}
+:lang(en).tall #pop .acts a {white-space:normal;text-align:center;padding:.55em .6em}
+html:lang(en) .board .acts a {padding-inline:.85em}
+html:lang(en).tall .board .acts a {padding-inline:.55em}
+nav #language {white-space:nowrap;padding-inline:.7em}
+#language span[aria-current] {border-bottom:2px solid var(--red)}
+@media(max-width:1199px) {
+  html:lang(en) nav button {padding-inline:.7em}
+}
+@media(max-width:490px) {
+  .tall nav {left:7px;right:7px;gap:3px}
+  .tall nav button,.tall nav #language {padding-inline:.45em;min-width:44px}
+  .tall nav #plain span {display:none}
+  .tall nav .menu {min-width:62px}
+}
+@media(max-width:354px) {
+  .tall nav {left:3px;right:3px;gap:2px}
+  .tall nav button,.tall nav #language {min-width:36px;padding-inline:.23em;letter-spacing:0}
+  .tall nav .menu {min-width:55px}
+  .tall nav :is(#akis,#ses) {width:38px;aspect-ratio:auto}
+}
+@media(min-width:385px) and (max-width:490px) {
+  .tall nav #plain span {display:block;line-height:1.15}
+  .tall nav #plain {padding-inline:.25em}
+}
+
+nav.measuring #language {position:absolute}
+nav.packed :is(#plain,#language,.menu,[popovertarget]) {padding-inline:.32em;flex:1 0 auto;white-space:nowrap}
+@media(min-width:1200px){
+  nav.packed #akis {min-width:0;padding-inline:.45em;flex:1 0 auto}
+}
+@media(min-width:1400px){
+  nav.packed #ses {min-width:0;padding-inline:.45em;flex:1 0 auto}
+}

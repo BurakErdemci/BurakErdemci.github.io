@@ -1,0 +1,93 @@
+#pencereler {
+  position:fixed; inset:0; overflow:hidden; pointer-events:none; transform-origin:0 0;
+  color:var(--bone); isolation:isolate;
+}
+#pencereler :is(.street,header,button,svg,span,canvas,img,.snow,.light,.escape,.face,.houses) {
+  position:absolute; top:0; left:0;
+}
+#pencereler .street {width:1440px;height:900px;transform-origin:0 0}
+#pencereler header {width:520px;height:165px;text-align:center;z-index:3;transform-origin:50% 100%}
+#pencereler header h2 {position:relative;font:400 94px/1.04 Anton;letter-spacing:.01em;top:17px}
+#pencereler header p {position:relative;font:680 24px/1.4 Archivo;top:19px;background:var(--ink);margin:auto;width:88%}
+#pencereler svg {width:100%;height:100%;overflow:visible;pointer-events:none}
+#pencereler button {padding:0;border:0;background:none;color:inherit;cursor:pointer;overflow:visible}
+#pencereler:not([inert]) button {pointer-events:auto}
+#pencereler .face,#pencereler .escape,#pencereler .face canvas,#pencereler img {
+  width:100%;height:100%;object-fit:cover;pointer-events:none;
+}
+#pencereler .face {overflow:hidden;box-shadow:0 0 30px color-mix(in srgb,var(--cast) 32%,transparent)}
+#pencereler .yakamoz .face {border-radius:50%}
+#pencereler .escape {transform-origin:45% 68%}
+#pencereler .huzur .escape {transform-origin:100% 50%}
+#pencereler .gemi .escape {transform-origin:55% 85%}
+#pencereler .light {pointer-events:none;background:linear-gradient(#ffc46e55,#ffba460a);mix-blend-mode:screen;transform-origin:50% 0}
+#pencereler .street button span {
+  top:calc(100% + 10px);left:50%;transform:translateX(-50%);
+  background:var(--ink);font:400 28px/1.18 Anton;letter-spacing:.025em;white-space:nowrap;
+  padding:7px 16px 6px;display:flex;align-items:center;gap:10px;box-shadow:inset 0 -3px var(--cast);
+}
+#pencereler button span:before {content:"";border-left:.55em solid var(--cast);border-block:.33em solid transparent}
+#pencereler .street .yakamoz span {top:calc(100% + 25px);left:40%}
+#pencereler .street .gemi span {top:10px;left:50%}
+#pencereler button:is(:hover,:focus-visible,.pressed) span {color:var(--ink);background:var(--cast)}
+#pencereler button:is(:hover,:focus-visible,.pressed) span:before {border-left-color:var(--ink)}
+#pencereler button:is(:hover,:focus-visible,.pressed) .face {outline:4px solid var(--bone)}
+#pencereler .snow {background:var(--ink);box-shadow:0 0 0 7px var(--ink),0 0 0 10px #d59b57,0 0 0 22px var(--ink);overflow:hidden}
+#pencereler .snow canvas {position:absolute;top:0;left:0;transform-origin:0 0}
+#pencereler .small {width:390px;height:844px}
+#pencereler .small button span {font-size:16px;padding:6px 9px;gap:5px;top:calc(100% + 5px)}
+#pencereler .street.small .yakamoz span {top:-12px;left:50%;border:2px solid var(--cast)}
+#pencereler .street.small .gemi span {top:7px;left:50%}
+#pencereler .small .houses svg {display:none}
+#pencereler.portrait .snow {background:var(--ink);box-shadow:0 0 0 4px var(--ink),0 0 0 6px #d59b57,0 0 0 10px var(--ink)}
+#pencereler .small .slack .escape .print {transform:translateY(2%)}
+#pencereler .street:not(.small) .huzur span {top:-52px;left:72%}
+#pencereler .street.small .huzur .escape .print {transform:translate(-101%,-8%) scaleX(-.61) scaleY(.61);transform-origin:100% 55%}
+#pencereler .street.small .gemi .escape .print {transform:translateX(28%) scale(.74);transform-origin:40% 90%}
+#pencereler .street.small .light {z-index:-1}
+#pencereler .yakamoz .bubbles {opacity:var(--surface);transform:translateY(calc(9px - var(--surface)*9px))}
+#pencereler .small .houses:before {
+  content:"";position:absolute;inset:33% -15% -39%;
+  background:linear-gradient(120deg,#45d99a44,transparent 38%),linear-gradient(-120deg,#91f7ff4d,transparent 50%);
+  clip-path:polygon(0 0,100% 0,100% 100%,45% 80%,0 100%);
+}
+#pencereler .small .houses:after {
+  content:"";position:absolute;left:32%;right:32%;top:57%;height:24%;
+  background:repeating-linear-gradient(90deg,#0a0a0a 0 2px,transparent 2px 11px);
+  border-block:3px solid var(--ink)
+}
+#pencereler .street .echo {left:158px;top:277px;width:62px;height:110px;object-fit:cover;outline:3px solid #d59b57}
+/* Keep the porthole mask at a fixed resolution through the dolly. */
+#pencereler .face {will-change:transform}
+#pencereler .print {width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#pencereler .street .tide {left:-18px;top:27px;width:650px;height:560px;transform-origin:50% 70%}
+#pencereler .small .tide {left:-14px;top:85px;width:410px;height:353px}
+#pencereler .small .whale {transform:translate(22px,95px) scale(.58)}
+#pencereler .street .slack span b {background:var(--cast);color:var(--ink);padding:2px 7px;font:800 .7em Archivo}
+#pencereler .street.small .slack span {left:55%;gap:4px;padding:5px 7px}
+#pencereler .street .gemi span {border:3px solid var(--cast);box-shadow:4px 4px var(--ink)}
+#pencereler .street.small .gemi span {border-width:2px}
+#pencereler .whale, #pencereler .lamp, #pencereler .escape .print, #pencereler .bubbles, #pencereler .face {transition:translate .22s,rotate .25s,filter .15s}
+#pencereler:not([inert]) button:is(:hover,:focus-visible,.pressed) .face {filter:brightness(1.18)}
+#pencereler:not([inert]):has(.slack:is(:hover,:focus-visible,.pressed)) .whale {translate:-17px -5px}
+#pencereler:not([inert]):has(.yakamoz:is(:hover,:focus-visible,.pressed)) .lamp {rotate:-10deg;filter:brightness(1.6)}
+#pencereler:not([inert]) .huzur:is(:hover,:focus-visible,.pressed) .print {rotate:-10deg;translate:0 -12px}
+#pencereler:not([inert]) .gemi:is(:hover,:focus-visible,.pressed) .print {translate:-20px 9px;rotate:-3deg}
+#pencereler:not([inert]) .slack:is(:hover,:focus-visible,.pressed) .print {rotate:4deg}
+@media(prefers-reduced-motion:reduce) {
+  #pencereler .street * {transition:none!important;translate:none!important;rotate:none!important}
+}
+
+#pencereler .small header p {font-size:27px}
+#pencereler .small .slack > svg {transform:scaleY(.94);clip-path:inset(-8% -25% -50%)}
+#pencereler .small .slack span b {padding:2px 5px}
+#pencereler .small .whale {transform-origin:0 0}
+#pencereler .small .houses {background:linear-gradient(90deg,#0a0a0a 30%,#382117,#0a0a0a 69%);clip-path:polygon(0 27%,44% 27%,49% 14%,61% 26%,76% 4%,100% 4%,100% 100%,0 100%)}
+#pencereler .small .huzur > svg {clip-path:inset(-8% -25% -50%)}
+#pencereler .street:not(.small) .slack span {left:55%}
+#pencereler .street:not(.small) .whale {transform:translate(0,-7px) scale(.96)}
+#pencereler[inert] .slack b {display:none}
+#pencereler .street button.pressed .face {transition:none;filter:brightness(1.32)}
+#pencereler:has(.pressed) :is(.lamp,.whale,.print) {transition:none}
+html:lang(en) #pencereler header h2 {font-size:76px;line-height:98px}
+html:lang(en) #pencereler .small header {translate:0 47px}

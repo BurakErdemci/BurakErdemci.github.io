@@ -1,0 +1,27 @@
+/* The key that lets the film play by itself: a cap in the picture first (print.ts), then this one in the row. */
+#akis{position:relative;display:flex;align-items:center;justify-content:center;gap:.6em;white-space:nowrap}
+#akis svg{height:1em;width:auto;flex:none;fill:currentColor}
+#akis .s,#akis[data-face=play] .p{display:none}
+#akis[data-face=play] .s{display:inline}
+#akis kbd{font:700 13px/1 Archivo,sans-serif;padding:.28em .42em;margin-left:.1em;background:var(--bone);color:var(--ink)}
+#akis:hover kbd{background:var(--ink);color:var(--bone)}
+/* He has taken the film into his own hand: the way back to watching is the loudest key of the row. */
+#akis[data-face=held]{background:var(--red);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 3px var(--bone)}
+#akis[data-face=held]:hover{background:var(--bone)}
+@media (min-width:1200px){#akis{min-width:9.6em}}
+@media (max-width:1199px),(hover:none) and (pointer:coarse){
+#akis{width:max(44px,3.05em);aspect-ratio:1;padding:0}
+#akis svg{height:1.4em}
+#akis span,#akis kbd{display:none}
+}
+/* While he watches, the row leaves the picture and only this key stays, in its corner. */
+nav button{transition:background .18s,color .18s,transform .2s cubic-bezier(.5,0,.2,1)}
+.watching nav button{transform:translateY(calc(-100% - max(24px,env(safe-area-inset-top) + 6px)))}
+.watching nav #akis{transform:translateX(var(--corner,0))}
+.watching nav #akis{min-width:0;width:max(44px,3.05em);aspect-ratio:1;padding:0}
+.watching nav #akis :is(span,kbd){display:none}
+.watching nav #akis svg{height:1.3em}
+.watching.still-hand,.watching.still-hand *{cursor:none!important}
+@media (prefers-reduced-motion:reduce){nav button{transition:none}}
+@media (max-width:420px){.tall nav button{padding:0 .68em;min-width:44px}}
+@media (max-width:384px){.tall nav #plain span{display:none}}

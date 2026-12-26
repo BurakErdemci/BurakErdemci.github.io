@@ -1,0 +1,57 @@
+#network,.map-bed,.map-sheet,.map-trip,.map-film{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#network{z-index:2;pointer-events:auto;touch-action:pinch-zoom;user-select:none;color:var(--bone);background:var(--ink)}
+#network canvas{display:block;width:100%;height:100%}
+.map-sheet>canvas{position:absolute;inset:0}
+.map-film{z-index:1;transform-origin:0 0;background:var(--red)}
+.map-film.above{z-index:2;outline:14px solid var(--bone);box-shadow:0 0 0 28px var(--ink)}
+.map-bed{background:var(--ink)}
+.map-title,.map-guide{position:absolute;left:4vw;background:var(--ink);display:flex;align-items:center;gap:.65em;padding:.45em .7em}
+.map-title{top:5%;font:normal clamp(26px,2.7vw,80px)/1 Anton,sans-serif;letter-spacing:.025em}
+.map-title svg{height:1.25em;fill:var(--bone)}
+.map-guide{bottom:4%;font-size:var(--u);font-weight:550;display:grid;grid-template-columns:auto auto;gap:.32em .65em}
+.map-guide b{text-align:center;font:500 1em 'IBM Plex Mono',monospace;color:var(--ink);background:var(--bone);padding:.12em .32em}
+
+.station{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--bone);text-decoration:none;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap}
+.station .pin{display:grid;place-items:center;width:2.55em;height:2.55em;font:750 var(--u)/1 Archivo,sans-serif;background:var(--ink);border:.28em solid var(--bone);border-radius:50%;box-shadow:0 0 0 .3em var(--ink)}
+.station[aria-current] .pin{background:var(--red);box-shadow:0 0 0 .3em var(--ink),0 0 0 .51em var(--red),0 0 0 .65em var(--ink)}
+.station .name{position:absolute;display:grid;justify-items:center;gap:.6em;background:var(--ink);padding:.62em .9em .7em;top:calc(100% + 1.1em);font-size:var(--u);font-weight:540;letter-spacing:.005em}
+.station:nth-child(even) .name{bottom:calc(100% + 1.1em);top:auto}
+.station strong{font:normal clamp(28px,min(3.05vw,5.6vh),94px)/1.12 Anton,sans-serif;letter-spacing:.015em}
+.station.hot .name,.station:focus-visible .name{color:var(--ink);background:var(--bone);box-shadow:0 .32em var(--red)}
+.station:focus-visible{outline:none}
+.station:focus-visible .name{outline:3px solid var(--bone);outline-offset:5px}
+.station::before{content:"";position:absolute;inset:-.5em -1em -1.5em}
+.station:nth-child(even)::before{inset:-1.5em -1em -.5em}
+.map-trip{display:none}
+#network.riding .map-trip{display:block}
+#network.riding .station{pointer-events:none}
+#network.riding .map-guide,#network.riding .map-title{visibility:hidden}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+.map-title{top:12%;font-size:23px}
+.map-guide{display:none}
+.station .name,.station:nth-child(even) .name{left:calc(100% + 1em);top:50%;bottom:auto;transform:translateY(-50%);justify-items:start;gap:.3em;padding:.5em .75em}
+.station strong{font-size:clamp(23px,min(7.8vw,4.8vh),48px)}
+.station::before,.station:nth-child(even)::before{inset:-.6em -1.4em -.6em -.7em}
+}
+
+
+@media (max-aspect-ratio:1/1) and (max-height:730px) {
+  .station .name,.station:nth-child(even) .name{font-size:13px;gap:.18em;padding:.28em .58em}
+  .station strong{font-size:clamp(20px,3.55vh,25px)}
+}
+@media (min-aspect-ratio:1/1) and (max-width:1140px){
+.station .name{font-size:13px;padding:.5em;top:calc(100% + 1.85em)}
+.station:nth-child(even) .name {bottom:calc(100% + 1.85em)}
+.station strong{font-size:2.95vw}
+}
+@media (pointer:coarse){
+.station{ -webkit-tap-highlight-color:transparent }
+.station:active .name{background:var(--bone);color:var(--ink);box-shadow:0 .32em var(--red)}
+}
+/* The original word still sizes the key, even across a font swap or rotation. */
+nav .menu[aria-expanded=true]{position:relative}
+nav .menu[aria-expanded=true]::before{content:attr(data-menu);visibility:hidden}
+nav .menu[aria-expanded=true] span{position:absolute;inset:0;display:grid;place-items:center}
+.map-sheet.upper .map-title{display:none}
+.map-sheet.projecting .map-bed{filter:brightness(.52)}
+@media (any-pointer:coarse),(hover:none){.map-guide{display:none}}

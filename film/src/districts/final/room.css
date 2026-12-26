@@ -1,0 +1,110 @@
+.final-room, #final .desk, #final .table, #final .wall, #final .glass {
+  position:absolute; top:0; left:0; transform-origin:0 0;
+}
+.final-room, #final .desk, #final .table, #final .table img {width:calc(3072px*var(--grain)); height:calc(2048px*var(--grain))}
+.final-room {position:fixed; pointer-events:none}
+#final {position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; color:var(--bone)}
+#final .table img {position:absolute; inset:0}
+/* Keep a single raster scale when approaching a hold from either side. */
+#final .table {will-change:transform}
+#final :is(a, button, input, label) {pointer-events:auto; cursor:pointer}
+#final .glass {overflow:hidden; z-index:1; outline:6px solid var(--ink)}
+#final .glass > p {background:var(--ink); font-size:26px; font-weight:620; line-height:1; padding:16px 24px}
+#final form {position:absolute; bottom:0; width:100%; background:var(--ink); padding:10px 22px 18px}
+#final label {display:block; font:28px/1.25 Anton; margin-bottom:8px}
+#final form div {display:flex; background:var(--bone); height:55px}
+#final input, #final button {font:650 23px/1 Archivo,sans-serif; border:0; border-radius:0}
+#final input {flex:1; min-width:0; padding:0 16px; background:transparent; color:var(--ink); cursor:text; caret-color:var(--red)}
+#final input::placeholder {color:#4b4b50}
+#final form button {display:flex; align-items:center; gap:14px; background:var(--red); color:var(--bone); padding:0 20px}
+#final form button:hover {background:#a30016}
+#final form svg {width:30px; stroke:currentColor; stroke-width:4; fill:none}
+#final .wall {z-index:1; width:850px; font-size:46px; font-weight:750; line-height:1.2}
+#final .wall a {display:inline-block; text-underline-offset:.15em; color:inherit}
+#final .wall div {display:flex; gap:48px; margin:14px 0 16px}
+#final .wall p {font-size:41px; font-weight:600; text-wrap:balance}
+#final .wall a:hover {color:var(--ink)}
+#final .coat {clip-path:polygon(0 0,100% 0,100% 100%,53% 100%,55% 78%,0 78%)}
+#final .sleeve {clip-path:polygon(0 78%,55% 78%,62% 100%,0 100%); transform-origin:calc(1700px*var(--grain)) calc(1700px*var(--grain))}
+#final .undo {
+  zoom:var(--grain);
+  position:absolute; top:1567px; left:790px; width:262px; height:109px;
+  transform:rotate(-4deg) skewX(30deg); border:12px solid var(--ink);
+  background:var(--red); box-shadow:-14px 16px 0 var(--ink);
+}
+#final .undo:not(.ready) span {display:none}
+#final .undo span {
+  position:absolute; bottom:122%; right:40%; padding:.24em .5em;
+  transform-origin:bottom right; transform:skewX(-30deg) rotate(-5deg) scale(var(--key));
+  font:400 66px/1 Anton; background:var(--bone); color:var(--ink);
+  border:9px solid var(--ink); white-space:nowrap; box-shadow:-10px 10px 0 var(--ink);
+}
+#final .undo span::before {content:""; position:absolute; top:97%; right:10%; width:24%; height:45%; background:inherit; clip-path:polygon(0 0,70% 0,100% 100%)}
+#final .undo:is(:hover,:focus-visible) span {background:var(--red); color:var(--bone)}
+#final form div {position:relative}
+#final form i {position:absolute; left:14px; top:22%; height:56%; width:4px; background:var(--red)}
+#final input:not(:placeholder-shown) + i, #final input:focus + i {display:none}
+#final input:focus::placeholder {color:transparent}
+#final input:placeholder-shown:not(:focus) {padding-left:26px}
+#final .wall > a {color:var(--ink); background:var(--bone); padding:4px 12px; text-decoration:none; box-shadow:-6px 7px 0 var(--ink)}
+#final .wall > a:hover {background:var(--ink); color:var(--bone)}
+#final.portrait .desk {clip-path:inset(69% 0 0)}
+#final.portrait .wall {top:0; width:100%; height:126px; padding:10px 15px; background:var(--ink); font-size:17px}
+#final.portrait .wall div {margin:10px 0; gap:24px}
+#final.portrait .wall p {font-size:15px}
+#final.portrait .glass > p {font-size:17px; height:43px; padding:13px 8px; text-align:center}
+#final.portrait form {padding:8px; height:96px}
+#final.portrait label {font-size:21px}
+#final.portrait form div {height:46px}
+#final.portrait :is(input,form button) {font-size:16px; padding:0 9px; gap:6px}
+#final.portrait form svg {width:19px}
+@media (max-width:350px) {
+  #final.portrait form svg {display:none}
+}
+
+#final.portrait .wall > a {padding:0; color:var(--bone); text-decoration:underline; background:none; box-shadow:none}
+#final.portrait form i {left:8px; width:3px}
+#final.portrait input:placeholder-shown:not(:focus) {padding-left:15px}
+
+#final.portrait .undo span {right:auto; left:35%; bottom:200%; transform-origin:bottom left}
+#final.portrait .undo span::before {left:9%; transform:scaleX(-1)}
+#final.portrait .wall a:hover {color:var(--bone)}
+#final.short .wall {height:88px; font-size:14px; padding:6px 12px}
+#final.short .wall div {margin:6px 0}
+#final.short .wall p {font-size:14px}
+
+#final:not(.portrait) .wall p span {display:block}
+#final .shutters {position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,var(--ink) var(--shut), transparent var(--shut) calc(100% - var(--shut)),var(--ink) calc(100% - var(--shut)))}
+#final .shutters b {position:absolute; left:49%; width:2%; height:18%; top:41%; transform:scaleY(var(--light)); background:var(--bone)}
+#final.short .glass > p {height:36px; padding:9px 2px; font-size:16px}
+#final.short form {height:78px; padding:4px}
+#final.short label {font-size:17px; margin-bottom:3px}
+#final.portrait .undo::before {content:""; position:absolute; inset:-260px -220px 0 0}
+
+#final .post {
+  position:absolute; left:0; top:0; transform-origin:0 0; width:172px;
+  margin:0; background:#232326; border:14px solid var(--ink);
+  box-shadow:inset 28px 0 #4b4b50;
+}
+
+/* The little man on the tower has a vote, too. */
+#final .protest {
+  display:none; position:absolute; top:22%; right:4%;
+  padding:.14em .45em; transform:rotate(7deg);
+  background:var(--bone); color:var(--ink); font:400 45px/1.2 Anton;
+  border:4px solid var(--ink); box-shadow:6px 5px 0 var(--ink);
+}
+#final .protest::before, #final .protest::after {
+  content:""; position:absolute; left:-50%; top:44%; width:55%; height:42%;
+  background:var(--ink); clip-path:polygon(0 68%,100% 0,100% 100%);
+}
+#final .protest::after {background:var(--bone); left:-36%; top:50%; height:30%; width:40%}
+#final:has(.undo.ready:is(:hover,:focus-visible)) .protest {display:block}
+#final.portrait .protest {font-size:22px; right:3%; top:26%}
+#final.short .protest {font-size:19px; top:24%}
+html:lang(en) #final.portrait form button {font-size:0;gap:0;min-width:44px;justify-content:center}
+html:lang(en) #final.portrait form svg {display:block}
+@media(max-width:365px){
+  html:lang(en) #final.portrait .glass > p {height:auto;padding:5px 8px;line-height:1.1;text-wrap:balance}
+  html:lang(en) #final.portrait input::placeholder {font-size:14px}
+}

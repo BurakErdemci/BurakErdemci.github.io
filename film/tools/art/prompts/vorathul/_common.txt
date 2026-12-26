@@ -1,0 +1,12 @@
+Reference 1 is VORATHUL, a drawn giant, exactly as his owner drew him. Reference 2 shows how he looks standing: long armoured legs, torn cloak to the ankles.
+Draw THE SAME character in a new pose, as one full-figure key drawing for an animated fight. It will be swapped in for reference 1 on the next frame, so every design detail and the way of drawing must match reference 1.
+
+HIS DESIGN, unchanged: closed bucket helmet, black, with ONE horizontal violet visor slit; tall spiked black crown on it with violet four-pointed stars (one big in the middle, two small each side); two long smooth curved horns; two violet four-pointed stars on the chest under the fur; heavy ruff of black spiky fur over both shoulders; arms and hands in scaled black gauntlets, five fingers; plated greaves; long torn black cloak with ragged flame-like ends; two wings made of straight black ORGAN PIPES, each pipe open at its end with a violet disc, about seven long pipes per wing, never feathers. THE SWORD: straight double-edged greatsword as long as he is tall, bone-white edges with a black middle, violet runes down the fuller, black barbed crossguard with a violet cross-in-circle, violet diamonds in the grip.
+
+HOW IT IS DRAWN: a solid mass of deep black ink (#0a0807), inner form only by sparse, dry, broken bone-white brush strokes (#f6e7cd), violet lights (#8b32f0). Only these three flat colours. No grey, no gradients, no glow, no highlights on black, no thin outline around the figure: the silhouette is the edge of the black mass. As much bone brushwork as in reference 1, not more.
+
+EXACTLY: one head, two horns, two arms, two hands, two legs, one sword, two wings, unless the pose below says that something is broken off.
+BACKGROUND: perfectly flat pure green #00ff00 everywhere, also between arms, legs, pipes and cloak ends. No ground, no shadow, no smoke, no dust, no speed lines, no effects, no text, no frame. The whole figure and the whole sword stay inside the picture with a clear margin of green on all sides, unless told otherwise.
+We look at him from the front and from far below, at the eye level of a tiny man standing in front of him: he towers.
+
+THE POSE:

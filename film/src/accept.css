@@ -1,0 +1,12 @@
+/* The button over the drawn key ACCEPT BOTH CHANGES. All one sees of it is the ring of the keyboard. */
+#both{position:fixed;z-index:3;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+#both:focus-visible{box-shadow:0 0 0 3px #0A0A0A,0 0 0 6px var(--bone)}
+/* While the key waits, the words and links of the board are a line under it. */
+#klip-m p,#klip-m a{transition:color .18s,background .18s,box-shadow .18s}
+#klip-m.back{--c:#969dc2;--h:var(--bone);--hk:#0A0A0A;color:#a7adcb}
+#klip-m.back a.go{background:none;color:var(--c)}
+#klip-m.back a{box-shadow:inset 0 0 0 2px #343a5e}
+#klip-m.back a:hover{background:var(--h);color:var(--hk);box-shadow:none}
+:root:not(.tall) #klip-m.back{flex-direction:row;gap:22px}
+#klip-m.back p{font-size:22px}
+@media (prefers-reduced-motion:reduce){#klip-m p,#klip-m a{transition:none}}

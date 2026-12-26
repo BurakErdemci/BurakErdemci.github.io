@@ -1,0 +1,63 @@
+#source {
+  position:fixed; left:0; top:0; width:456px; height:266px; -webkit-font-smoothing:antialiased;
+  transform-origin:0 0; color:var(--bone); z-index:2;
+  display:flex; flex-direction:column; justify-content:space-between;
+  font-size:22px; font-weight:620; line-height:1.18;
+}
+#source[hidden], #source [hidden] {display:none}
+#source > p {text-wrap:balance}
+#source .keys {display:flex; gap:5px; margin:8px 0}
+#source button {
+  flex:1; background:var(--ink); border:2px solid var(--bone); color:inherit;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; height:56px; display:grid; place-items:center;
+}
+#source button[aria-pressed=true] {background:var(--red); border-color:var(--red)}
+#source button:not([aria-pressed=true]):hover {background:var(--bone);color:var(--ink)}
+#source canvas {width:38px;height:38px;}
+#source button:not([aria-pressed=true]):hover canvas {filter:brightness(0)}
+#source .projects {
+  display:grid; grid-template-columns:1fr 1fr 1.55fr 1fr 1.96fr 1.76fr;
+  gap:4px; margin:6px 0 10px;
+}
+#source .projects span {
+  text-align:center; font-size:22px; font-weight:720; font-stretch:72%;
+  line-height:1.15; white-space:nowrap;
+}
+#source .projects span:first-child {grid-column:span 2}
+#source .projects button {height:48px; padding:0}
+#source .projects canvas {width:32px; height:32px}
+#source .copy {
+  display:grid; grid-template-columns:1fr auto; align-items:center; align-content:center;
+  gap:5px 8px; min-height:116px; padding:9px 13px; background:var(--bone); color:var(--ink);
+  text-decoration:none;
+}
+#source .copy h3 {font-size:25px; font-weight:780; overflow-wrap:anywhere; text-wrap:balance}
+#source .copy[href$="-use"] h3 {font-size:20px; font-stretch:85%}
+#source .copy p {grid-column:1/-1; font-size:21.5px; text-wrap:pretty}
+#source .copy strong {
+  background:var(--ink); color:var(--bone); font-size:20px; font-weight:720;
+  display:flex; gap:6px; align-items:center; padding:5px 10px;
+}
+#source .copy strong span {font: bold 22px/1 sans-serif}
+#source .copy:is(:hover,:focus-visible) strong {background:var(--red)}
+#source h2 {font:400 9vw/1.2 Anton}
+html:not(.tall) #source:has(.keys:not(.projects)) {
+  & .copy strong, & .copy[href$="-use"] h3 {font-size:22px}
+}
+.tall #source {
+  width:100%; height:auto; top:auto; bottom:0;
+  background:var(--ink); padding:12px 15px max(14px,env(safe-area-inset-bottom)); font-size:17px; gap:4px;
+  border-top:3px solid var(--bone)
+}
+.tall #source button {height:46px;padding:0}
+.tall #source canvas {width:32px;height:32px}
+.tall #source .projects {margin:4px 0 7px}
+.tall #source .projects span {font-size:clamp(14px,4.5vw,20px)}
+.tall #source .projects button {height:44px}
+.tall #source .projects canvas {width:29px;height:29px}
+.tall #source .copy {min-height:111px; padding:9px 11px}
+.tall #source .copy h3 {font-size:19px}
+.tall #source .copy[href$="-use"] h3 {font-size:16px}
+.tall #source .copy strong {font-size:15px; padding:5px 7px}
+.tall #source .copy strong span {font-size:17px}
+.tall #source .copy p {font-size:16px}

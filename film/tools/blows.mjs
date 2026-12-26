@@ -1,0 +1,25 @@
+// The duel by its rules, on a clock of its own: node tools/blows.mjs   One sound per contact, forwards only, never on arrival, never twice for a trembling hand.
+import { open } from './lib.mjs'
+const s = await open({ size: '800x600', lazy: true }); let bad = 0; const ok = (v, ...t) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', ...t) }
+const R = await s.page.evaluate(async () => {
+  const [{ Engine }, S, { C }, { VOICES }] = await Promise.all(['sound/engine', 'sound/score', 'districts/clips/score', 'sound/voices'].map((f) => import(`/src/${f}.ts`)))
+  const cues = S.CUES.filter((c) => (c.again || c.upto) && c.at > C.v.drain[0] && c.at < C.v.drain[1])
+  const run = (way) => { const e = new Engine(new OfflineAudioContext(2, 48000, 48000), () => new Promise(() => {})), heard = []; e.play = (v, g, r, p, back) => { heard.push((back ? '<' : '') + v); return null }; for (const p of way) e.update(p, 1 / 60); return heard }
+  const line = (a, b, step) => { const o = []; const n = Math.round(Math.abs(b - a) / step); for (let i = 0; i <= n; i++) o.push(a + ((b - a) * i) / n); return o }, A = C.v.drain[0] - 0.001, Z = C.v.drain[1] + 0.001
+  const shake = cues.flatMap((c) => [...line(c.at - 0.002, c.at + 0.0004, 0.0003), ...line(c.at + 0.0004, c.at - 0.0012, 0.0002), ...line(c.at - 0.0012, c.at + 0.0006, 0.0003), ...line(c.at + 0.0006, c.at - 0.001, 0.0002), ...line(c.at - 0.001, c.at + 0.0004, 0.0003)])
+  return { names: C.v.blows.map((b) => [b.id, S.CUES.some((c) => c.at === b.p && c.v === S.soundOf(b)[0])]), want: cues.map((c) => c.v), slow: run(line(A, Z, 0.0002)), fast: run(line(A, Z, 0.004)), back: run(line(Z, A, 0.0004)), jump: run([1.2, ...Array(20).fill(1.94)]), shake: run([A, ...shake]), again: run([...line(A, Z, 0.0004), ...line(Z, A, 0.0004), ...line(A, Z, 0.0004)]).filter((v) => v[0] !== '<'), news: [0.95, 0.8, 0.7, 0.5, 0.2].map((weight) => S.soundOf({ id: 'somebody new', weight })), voices: Object.keys(VOICES), blows: C.v.blows.length }
+})
+const same = (a, b) => a.join() === b.join()
+const sort = (l) => [...l].sort()
+ok(R.names.every(([, v]) => v), 'every blow of C.v.blows has its sound on its contact', R.names.map(([n]) => n).join(' ')); ok(same(sort(R.slow), sort(R.want)), 'slowly: each once'); ok(same(sort(R.fast), sort(R.want)), 'fast: each once', R.fast.length); ok(!R.back.length, 'backwards: silent', R.back.join(' ')); ok(!R.jump.length, 'arriving from the menu: silent', R.jump.join(' '))
+ok(R.want.every((v) => R.shake.filter((q) => q === v).length === R.want.filter((q) => q === v).length), 'a trembling hand over a blow: once', R.shake.join(' ')); ok(same(sort(R.again), sort([...R.want, ...R.want])), 'really back and forth again: again'); ok(R.news.every(([v, g]) => R.voices.includes(v) && g > 0), 'a new blow gets a sound of its weight', JSON.stringify(R.news)); // His bare feet: one step for each contact of the drawing, by the drawing's own numbers.
+const F = await s.page.evaluate(async () => {
+  const [{ Engine }, S, { C, LATER, cruise }, { lead }, text] = await Promise.all([import('/src/sound/engine.ts'), import('/src/sound/score.ts'), import('/src/districts/clips/score.ts'), import('/src/districts/clips/night/plan.ts'), fetch('/src/districts/clips/night/index.ts?raw').then((r) => r.text())]), s = C.s
+  const stride = +/STRIDE = ([\d.]+)/.exec(text)[1], from = +/\(way - ([\d.]+)\)/.exec(text)[1], n = (p) => (cruise(p).x - LATER.x + lead(p) - from) / stride, want = []
+  for (let p = s.run[0], k = Math.floor(n(p)); p < s.rise[1] - 0.004; p += 0.000005) if (Math.floor(n(p)) > k) { k++; want.push(p) }
+  const run = (way) => { const e = new Engine(new OfflineAudioContext(2, 48000, 48000), () => new Promise(() => {})), h = []; e.play = (v, g, r, p, back) => { if (/^step/.test(v)) h.push((back ? '<' : '') + v); return null }; for (const p of way) e.update(p, 1 / 60); return h }, line = (a, b, d) => { const o = [], m = Math.ceil(Math.abs(b - a) / d); for (let i = 0; i <= m; i++) o.push(a + ((b - a) * i) / m); return o }, A = s.door - 0.0005, Z = s.break - 0.001
+  return { want, have: S.FEET, on: run(line(A, Z, 0.0002)), fast: run(line(A, Z, 0.003)), back: run(line(Z, A, 0.0003)), jump: run([1.2, ...Array(9).fill(s.rise[1])]), rest: run(Array(300).fill(s.text[0] + 0.002)), shake: run([A, ...S.FEET.flatMap((q) => [q - 0.001, q + 0.0003, q - 0.0009, q + 0.0003, q - 0.001, q + 0.0002])]) }
+})
+ok(F.want.length === F.have.length && F.want.every((p, i) => Math.abs(p - F.have[i]) < 3e-5), 'feet: on the contacts of the drawing', F.have.join(' ')); ok(F.on.length === F.have.length && F.fast.length === F.have.length && F.shake.length === F.have.length, 'feet: one step a contact, slowly, fast and with a trembling hand', F.on.length, F.fast.length, F.shake.length); ok(F.on.every((v, i) => !i || v !== F.on[i - 1]), 'feet: no sound twice in a row', F.on.join(' ')); ok(!F.back.length && !F.jump.length && !F.rest.length, 'feet: silent backwards, on arrival and while the wave stands')
+ok(!s.errors.length, 'console', s.errors)
+console.log(bad ? bad + ' failed' : 'all passed'); await s.close(); process.exit(bad ? 1 : 0)

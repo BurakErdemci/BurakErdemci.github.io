@@ -1,0 +1,14 @@
+@import "./fonts.css";
+:root{--ink:#0A0A0A;--red:#E8001C;--bone:#F4F1EA;--u:clamp(15px,min(1.12vw,1.95vh),30px);
+/* One size for reading, and every control is a share of it, box included: they grow with the window together. */
+--t:clamp(19px,min(1.93vw,3.3vh),54px)}
+*{box-sizing:border-box;margin:0}
+/* Width goes through the variation axis: next to a font shorthand the minifier writes font-stretch into it, which no browser accepts. */
+html{background:var(--red);color:var(--ink);font-family:Archivo,sans-serif;-webkit-text-size-adjust:100%}
+
+/* Until the film stands only the ground and the word that it is on its way are seen. */
+#wait:empty {display:none}
+#wait {position:fixed; bottom:1rem; left:1rem; background:var(--ink); color:var(--bone); padding:.65em 1em; z-index:4}
+:root:not(.mounted) :is(main,#film,#ses,#akis) {display:none}
+:root:not(.mounted) nav {position:fixed;right:22px;top:18px}
+:root:not(.mounted) nav button {font:700 14px Archivo,sans-serif;background:var(--ink);color:var(--bone);border:0;padding:14px}

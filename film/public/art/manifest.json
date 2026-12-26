@@ -1,0 +1,130 @@
+{
+  "canvas": [
+    3072,
+    2048
+  ],
+  "layers": {
+    "back": {
+      "src": "back.webp",
+      "z": 0,
+      "pivot": [
+        1570,
+        1310
+      ]
+    },
+    "body": {
+      "src": "body.webp",
+      "z": 1,
+      "pivot": [
+        2100,
+        2048
+      ]
+    },
+    "keyboard": {
+      "src": "keyboard.webp",
+      "z": 2,
+      "pivot": [
+        1456,
+        1774
+      ]
+    },
+    "key": {
+      "src": "key.webp",
+      "z": 3,
+      "pivot": [
+        1456,
+        1774
+      ]
+    },
+    "keyboard-front": {
+      "src": "keyboard-front.webp",
+      "z": 4,
+      "pivot": [
+        1456,
+        1774
+      ]
+    },
+    "impact": {
+      "src": "impact.webp",
+      "z": 5,
+      "pivot": [
+        1454,
+        1768
+      ]
+    },
+    "hand": {
+      "src": "hand.webp",
+      "z": 6,
+      "pivot": [
+        1330,
+        1010
+      ]
+    },
+    "shards-front": {
+      "src": "shards-front.webp",
+      "z": 7,
+      "pivot": [
+        1454,
+        1768
+      ]
+    }
+  },
+  "keyCenter": [
+    1456,
+    1774
+  ],
+  "fingertip": [
+    1446,
+    1774
+  ],
+  "range": {
+    "hand": {
+      "up": 120,
+      "down": 50,
+      "rotateDeg": 4
+    },
+    "key": {
+      "down": 20
+    }
+  },
+  "notes": {
+    "keyboard-front": "keys in front of the pressed key; same depth and transform as keyboard, hides the skirt of the sinking key",
+    "impact": "burst from the fingertip; scale and fade it from its pivot at the press"
+  },
+  "extras": {
+    "keyboard-close": {
+      "src": "keyboard-close.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "rect": [
+        1161,
+        1559,
+        600,
+        400
+      ],
+      "note": "optional: keyboard with the open well at 2.56x density, cross-fade in over keyboard when the dive magnifies past 1.5x"
+    }
+  },
+  "present": {
+    "src": "present.webp",
+    "canvas": [
+      3072,
+      2048
+    ],
+    "pivot": [
+      2000,
+      2048
+    ],
+    "shoulder": [
+      1590,
+      800
+    ],
+    "palm": [
+      215,
+      470
+    ],
+    "side": "left"
+  }
+}

@@ -1,0 +1,13 @@
+IMAGE 1 is a finished sprite sheet: one man, three times, standing and looking up, seen from behind and from his right. IMAGE 2 is his official model sheet. IMAGE 3 is a pose guide with jointed mannequins (orange = his right arm and leg, blue = left).
+
+Redraw IMAGE 1 as a new SPRITE SHEET 1536x1024 with the same man, same view, same ink style, same flat colours, same costume, same three figures in a row on flat pure green #00FF00. Change ONLY the acting, because he will be seen only 60 pixels tall and the pose must be readable from his outline alone:
+
+1. HEAD TIPPED MUCH FURTHER BACK, about 70 degrees: he looks almost straight up at something enormous. The crown of the head points to the LEFT and slightly down, the hair spikes point to the left and touch the back of the collar, the face lies nearly flat like a table facing the sky, nose and glasses on top pointing UP and slightly right, the bearded chin is the furthest point to the RIGHT. Between chin and collar the whole long throat is stretched and open: a clear empty green notch between the chin and the chest.
+2. The headphones lie low and flat on the collar, small, so they do NOT fill that notch under the chin.
+3. The upper back is arched and leans back a little (to the left), the chest opens to the right, hips slightly forward: a soft bow from heels to neck.
+4. The head is a little LARGER than in IMAGE 1: 1/7 of his height, matching IMAGE 2.
+5. Feet planted a bit wider apart, with a clear green gap between the legs from the crotch down; both soles flat on the same ground line.
+6. Both arms hang loose, slightly away from the body, with a thin green gap between arm and waist. Right hand (near, right side of the picture) half closed with curled fingers, not a fist; left hand open.
+
+Everything else stays: short bomber jacket cropped at the hip in #4A4A4F with sharp black cuts, #C9C7C0 shearling collar and cuffs, #0A0A0A slim trousers with a few sharp #2A2A2C folds, pure red #E8001C headphones, one flat pale tone #D8CFC2 for face, throat and hands, bone-white sneakers with thin black soles, a thin even bone-white outline of about 7 px around each figure. Flat fills, no gradient, no texture. Quiet, not heroic, not afraid, mouth closed.
+All three figures are the SAME drawing; only the short back hem of the jacket lifts a little to the left at a different angle in each, and one or two hair tips move. No coat, no cape, no scarf, no ground line, no shadow, no text. Leave at least 40 px of green above the heads and below the shoes.

@@ -1,0 +1,14 @@
+IMAGE 1 is a finished sprite sheet: one man, three times, standing and looking up at something enormous, seen from behind and from his right. IMAGE 2 is his official model sheet.
+
+Redraw IMAGE 1 as a SPRITE SHEET 1536x1024. Keep jacket, arms, hands, legs, shoes, places, sizes, line, colours and the flat pure green #00FF00 background exactly as they are. Correct ONLY the head and neck, in all three figures identically. He will be seen 60 pixels tall as a BLACK SILHOUETTE, and today that silhouette fails: the hair hangs down like a long mane, the neck is as thick as the head, and the chin does not stick out, so the outline could be a man with a drooping head.
+
+THE NEW HEAD:
+- Tipped back about 55 degrees: the face looks steeply up to the upper RIGHT (nose direction: up and to the right, like looking at the top of a cathedral just in front of him), not flat at the zenith.
+- HAIR SHORT as in IMAGE 2: compact skull, faded sides, only short spikes on the crown, sticking out to the upper LEFT, never hanging down, never touching the back. Clear green space between the hair and the collar's back edge.
+- FACE PROFILE in the outline: forehead, glasses, a distinct pointed nose, and above all a JUTTING JAW: the pointed black goatee is a sharp wedge that sticks far out to the RIGHT, clearly further right than his chest and the headphones.
+- NECK SLIM, half as wide as the head, long and visible, leaning back: a big open green wedge between the underside of the jaw and the chest.
+- Headphones: a flat red band lying on the collar with one small red cup, low, not filling that wedge.
+- Head size as in IMAGE 1, not larger. Mouth closed, calm.
+
+Also bring the feet a little closer together: planted slightly apart, a normal quiet standing width, legs still with a green gap between them.
+All three figures stay the SAME drawing except the small wind in the short back hem of the jacket. A thin even bone-white outline of about 7 px around each figure. Flat fills, no gradient, no texture, no stray hair strands, no scarf, no shadow, no text.

@@ -1,0 +1,9 @@
+Three images are attached. IMAGE 1 is the official character sheet of the man: his identity. IMAGE 2 is a proportion guide with four mannequins of a lean adult 7.3 heads tall. IMAGE 3 is an earlier, too childish version: take ONLY its colours from it, NOT its proportions, NOT its line.
+
+Draw the model sheet of this man as an elegant, fast, cool ADULT graphic ink figure: four full-body standing views exactly on the four mannequins of IMAGE 2, same height, same small head size, same long legs: strict side view facing right, back view, three-quarter back view, three-quarter front view.
+Proportions are the most important thing: 7.3 heads tall, SMALL head (one seventh of the height), long slim legs that take more than half of the height, lean athletic body, short jacket that ends at the hip bone, slim hands with separate readable fingers, slim low sneakers in natural size. Fashion-illustration elegance, not chibi, not cute, not a mascot.
+
+Ink style: razor-sharp angular shapes like a linocut or cut paper: straight knife cuts in the folds, pointed triangular shadow shapes, corners instead of curves, varied confident line. Flat fills only, no texture, no gradient, no grey line fringes.
+Closed palette: hair, beard, moustache, glasses, t-shirt, slim trousers black #0A0A0A with a few sharp #2A2A2C fold shapes; open short jacket dark grey #4A4A4F with sharp #2A2A2C / black shadow cuts; shearling collar and cuffs light grey #C9C7C0; headphones around the neck pure red #E8001C; small round black glasses with one red glint; face and hands one flat pale warm grey #D8CFC2; low sneakers bone white with a thin black sole. Red is the only colour.
+Identity: short textured hair swept up into spikes with faded sides, short moustache, goatee with thin chin-line beard, calm cocky expression.
+Around each figure one even, THIN bone-white outline, about 4 px. Background perfectly flat pure green #00FF00. No mannequin colours, no ground line, no text.

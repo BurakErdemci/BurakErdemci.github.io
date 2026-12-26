@@ -1,0 +1,230 @@
+--- src/main.ts	2026-12-26 16:36:17
++++ /private/tmp/claude-501/s/586723460649/scratchpad/filmcopy/src/main.ts	2026-12-26 16:31:22
+@@ -1,5 +1,6 @@
+ import './style.css'
+ import { openPage, waitForFilm } from './view'
++import { pause, playPreview, posterOnError } from './core/preview'
+ import { W as P } from './districts/pencereler/score'
+ import { F } from './districts/final/score'
+ import { K } from './districts/kaynak/score'
+@@ -11,9 +12,10 @@
+ import { U, lineMat, xrayMat } from './core/materials'
+ import { clamp, mix, smooth, span } from './core/rand'
+ import { Track, lens, pose, type Key } from './camera'
+-import { G, STILLS, STRIKE, legFor, stage, play as game, cameraKeys, himAt, keySink, tallAt, tramX } from './score'
++import { STILLS, STRIKE, legFor, stage, play as game, cameraKeys, himAt, keySink, tallAt, tramX } from './score'
+ import { M_PER_PX } from './crack'
+ import { scroller } from './scroll'
++import { FLAG } from './rests'
+ import { Art } from './art'
+ import { Xray } from './xray'
+ import { BREAK } from './first'
+@@ -33,7 +35,7 @@
+ import { ARM, LINE, pantograph, plain, tram, viaduct } from './world/plain'
+ import { horizonCity, horizonPlain } from './world/horizon'
+ import { farShore, ferry, ground, istanbul, overpass, suspension, WATER } from './world/istanbul'
+-import { completed, CRANES, STEPS, at, carry, catchY, catcher, craneMasts, craneTop, hook, keyBase, keycap, loads, pulse, rope, SITE, site, toWorld } from './world/site'
++import { CLIP, CRANES, STEPS, at, carry, catchY, catcher, clipTime, craneMasts, craneTop, footage, hook, keyBase, keycap, loads, promises, pulse, rope, SITE, site, toWorld } from './world/site'
+ 
+ THREE.ColorManagement.enabled = false
+ const query = new URLSearchParams(location.search)
+@@ -69,17 +71,19 @@
+ add(horizonCity(), 0.19, 0.53); add(horizonPlain(), 0.49, NIGHT)
+ add(tower(), 0.35, 0.52); add(viaduct(), 0.49, 0.8); add(plain(), 0.49, 0.8)
+ const car = add(tram(), 0.525, 0.8), arm = add(pantograph(), 0.525, 0.8)
+-const backdrop = add(site(), 0.56, T.fold[0]); add(completed(), .921, T.fold[0]); add(craneMasts(), 0.56, OUT)
++add(site(), 0.56, T.fold[0]); add(craneMasts(), 0.56, OUT)
+ const jibs = CRANES.map((c, i) => { const j = add(craneTop(i), 0.59, OUT); j.group.position.set(SITE.x - c.z, c.h, SITE.z + c.x); return j })
+ const cap = add(keycap(), 0.63, OUT)
+ add(keyBase(), 0.63, OUT)
+ const cargo = loads().map((l) => { add(l.chunk, l.p0, OUT); return l })
+ const loose = add(catcher(), 0.655, 0.8)
++const drawn = add(promises(), at(4), at(5.6))
+ const ring = add(pulse(), at(1.38), at(2.5))
+ // Two ropes on the big lift, one each afterwards.
+ const ropes = [0, 1].map(() => ({ rope: add(rope(), 0.62, OUT), hook: add(hook(), 0.62, OUT) }))
++const film = footage()
+ const birds = gulls()
+-scene.add(figure, birds)
++scene.add(film.mesh, figure, birds)
+ const art = new Art(), page = sheet(), ui = new UI(), xray = new Xray()
+ over.add(art.group, page.mesh)
+ const sound = new Sound({ begin: () => scroll.strike(calm ? STILLS[2] : 0.299, STRIKE + 0.004, 2.3, 6.4), picks: art.picks, row: () => ui.row(), opening: () => !lost && p < 0.045 && scroll.p < STILLS[2] })
+@@ -115,7 +119,6 @@
+   for (const c of chunks) c.group.visible = q >= c.range[0] && q <= c.range[1]
+   pose(cam, track.at(q), W / H, tramX(q), himAt(q))
+   pop?.update(q, time, 0); clips?.update(q, time, cam, stage.tall, ui.menuLeft / W)
+-  if (crew) crew.extra.visible = false
+   figure.visible = false; if (pop) pop.kart.visible = false
+ }
+ /** Whole picture for progress `q`. Time only feeds breathing, water and sway. */
+@@ -142,6 +145,7 @@
+   jibs.forEach((_, i) => slew(i))
+   cargo.forEach((l) => { const o = carry(l, p); if (o) l.chunk.group.position.set(-o[2], o[1], o[0]) })
+   loose.group.position.y = catchY(p)
++  drawn.group.scale.y = 1 - smooth(span(p, at(5.0), at(5.5)))
+   { const t = span(p, at(1.4), at(2.45)), R = 8 + 190 * t; ring.group.position.set(...toWorld(STEPS[0].x, 0.5, STEPS[0].z)); ring.group.scale.set(R, 1, R) }
+   cap.group.position.y = -keySink(p)
+ 
+@@ -155,14 +159,9 @@
+   source?.update(p, time, cam, stage.tall)
+   runner(picture, time, cam, frozen === null ? dt : 0, canvas.height, r.getPixelRatio())
+ 
+-  // The whole screen sinks into its plinth. Its crown stays above ground as the gantry.
+-  const sink = smooth(span(p, .797, .811)) - smooth(span(p, G.play, G.glass))
+-  backdrop.group.position.y = -58 * sink
+-  cargo[0].chunk.group.position.y -= 58 * sink
+-  const crown = G.lift(p) - 26 * sink
+-  cargo[1].chunk.group.position.y += crown
+-  cargo[2].chunk.group.position.y += crown
+-  crew?.update(p, sink)
++  const on = film.on(p)
++  film.mesh.visible = on > 0 && p < OUT; film.u.uOn.value = on
++  if (dt > 0) play(p)
+   const o = opening(p), l = layout(W, H), dx = l.off[0] * (1 - o), dy = l.off[1] * (1 - o)
+   // He lets go: the man leaves, and the page he held open lies down and is the cover of a book.
+   const bye = smooth(span(p, 1, 1.015)), out = l.tall ? 0 : bye * W * 0.62, down = l.tall ? bye * H * 0.55 : 0
+@@ -174,11 +173,14 @@
+   if (pop && p > T.print - 0.001 && p <= T.lay[1]) { pop.printCover(r); page.print(pop.cover, leafQuad, true) } else page.print(null, null, false)
+ 
+   r.info.reset(); art.first.shoot(r, cam, p)
+-  r.setClearColor(HEX.red, 1); r.clear(true, true, true); clips?.through(p, r, scene, cam)
+-  r.render(scene, cam); r.render(over, cam)
++  const G=(window as any); G.__scene=scene; G.__over=over; G.__chunks=chunks; G.__cam=cam
++  const undo = G.__filter?.() 
++  r.setClearColor(G.__bg ?? HEX.red, 1); r.clear(true, true, true); if(!G.__filter) clips?.through(p, r, scene, cam)
++  r.render(scene, cam); if(!G.__filter||G.__withOver) r.render(over, cam)
++  undo?.()
+   { const to = BUSY.some(([a, b]) => p > a && p < b) ? 0 : 1; xray.room += (to - xray.room) * Math.min(1, dt * 6) }
+-  xray.step(r, dt, time)
+-  if (xray.active && !monitorAspect) bones()
++  if(!G.__filter) xray.step(r, dt, time)
++  if (xray.active && !monitorAspect && !G.__filter) bones()
+ }
+ /** Words that lie on something move with it: on the leaf while it folds away, and on the boards of the clips. */
+ function words(leaf: Quad | null) {
+@@ -217,7 +219,7 @@
+   const swap = (ghost: boolean) => {
+     for (const c of chunks) { c.fill.visible = !ghost; if (c.shadow) c.shadow.visible = !ghost; c.lines.material = ghost ? xrayMat : lineMat }
+     const v = ghost ? 1 : 0
+-    crew?.xray(ghost); pop?.xray(ghost); clips?.xray(ghost); figureMat.uniforms.uXray.value = v; page.xray(ghost); art.xray(ghost)
++    film.u.uXray.value = v; pop?.xray(ghost); clips?.xray(ghost); figureMat.uniforms.uXray.value = v; page.xray(ghost); art.xray(ghost)
+   }
+   swap(true)
+   r.setRenderTarget(xray.view); r.setClearColor(0, 0); r.clear(); r.render(scene, cam); r.render(over, cam); r.setRenderTarget(null)
+@@ -238,6 +240,30 @@
+   }
+   xray.keep(keep)
+   xray.composite(r, time)
++}
++let mode: 'off' | 'scrub' | 'live' = 'off'
++/** After the clip itself the file carries the stretch worth looping: no empty editor, no dissolve. */
++const LOOP0 = 8.86
++/**
++ * The clip follows the film while the site answers it, second for second; once the course is done
++ * it plays on by itself.
++ */
++function play(q: number) {
++  const v = film.video, want = q < 0.6 || q > 1.05 ? 'off' : q < CLIP.t0 + CLIP.len * CLIP.per ? 'scrub' : 'live'
++  if (want !== 'off' && !v.src) {
++    posterOnError(v, film.u.uTex, film.u.uHas)
++    v.preload = 'auto'
++    v.src = '/media/gamachine-stage.mp4'
++  }
++  if (calm) { if (q > 0.6 && !v.seeking && Math.abs(v.currentTime - 4.75) > 0.05 && v.readyState > 0) v.currentTime = 4.75; return }
++  if (want === 'scrub' && v.readyState > 0 && !v.seeking) {
++    const t = q >= at(1.8) && q < FLAG.a ? 4.75 : Math.min(clipTime(q), 7.95)
++    if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t
++  }
++  if (want === 'live' && v.duration && (v.currentTime > v.duration - 0.05 || v.currentTime < 7.9) && !v.seeking) v.currentTime = LOOP0
++  if (want === mode) return
++  mode = want
++  if (want === 'live') { if (v.readyState > 0) v.currentTime = LOOP0; playPreview(v, LOOP0) } else pause(v)
+ }
+ /** Turn a crane to its work and run its rope down to what it holds. */
+ function slew(i: number) {
+@@ -261,6 +287,7 @@
+   g.rope.group.position.set(...toWorld(to[0], y, to[2])); g.rope.group.scale.set(1, Math.max(1, len - 1.6), 1)
+   g.hook.group.position.set(...toWorld(to[0], to[1] + 1.2, to[2]))
+ }
++film.video.addEventListener('loadeddata', () => { film.u.uHas.value = 1 })
+ 
+ // Scroll is the only clock of the film.
+ let stills = STILLS, lost = false, recovery = 0
+@@ -383,13 +410,11 @@
+ 
+ /** A later district is fetched while the visitor is still in the one before it. */
+ interface Later { start: number; near: number; here: boolean; failed?: boolean; coming: Promise<void> | null; load(): Promise<{ chunks: [Chunk, number, number][]; extra: THREE.Object3D; textures: THREE.Texture[] }> }
+-let crew: Awaited<ReturnType<typeof import('./world/crew').build>> | null = null
+ let pop: Popup | null = null, clips: Clips | null = null
+ let windows: import('./districts/pencereler/build').Windows | null = null
+ let source: Source | null = null, finale: Finale | null = null
+ const later = (id: string, near: number, load: Later['load']): Later => ({ start: DISTRICTS.find((d) => d.id === id)!.start, near, here: false, coming: null, load })
+ const LATER = [
+-  { ...later('gamachine', .48, async () => (crew = await (await import('./world/crew')).build(calm || frozen !== null))), start: .765 },
+   later('pop-up-racers', 0.55, async () => { const [d] = await Promise.all([import('./districts/popup/build').then((m) => m.build()), sheets(true)]); pop = d; return { ...d, textures: [...d.textures, ...runnerTextures()] } }),
+   later('klipler', 1.2, async () => { const d = await (await import('./districts/clips/build')).build(low); clips = d; return d }),
+   later('kaynak', K.start - 0.24, async () => (source = await (await import('./districts/kaynak/build')).build())),
+--- src/districts/popup/build.ts	2026-12-26 13:48:01
++++ /private/tmp/claude-501/s/586723460649/scratchpad/filmcopy/src/districts/popup/build.ts	2026-12-26 16:32:55
+@@ -180,8 +180,10 @@
+   })
+   return { c: dress(k.build('print'), { mat }), uWave }
+ }
+-function standing() {
++const NWHEN = 40
++function standing(sel = -1) {
+   const k = new Kit()
++  if (sel >= 0) { const w = k.when.bind(k); let n = 0; (k as any).when = (a: any, f: any) => { if (n++ === sel) w(a, f) } }
+   place(k)
+   const card = (pts: V2[], x: number, z: number, y: number, t: Tone, d = 0.7, w = 0.24, holes: V2[][] = []) => k.at(x, TOP + y, z).local(() => k.extrude(pts, holes, d, paper(t, w), { front: t, edges: true, back: true, w }))
+   const X0 = 74, X1 = 196
+@@ -247,11 +249,12 @@
+     for (let i = 0; i < 2; i++) for (let j = 0; j < 10; j++) if ((i + j) % 2) k.box(179.86, TOP + 10 + i * 1.6, ROAD.z - 4.98 + j * 1.576, 1.78, 1.6, 1.576, { ...M.ink, top: 'ink' }, { edges: false })
+   })
+   k.pop()
+-  return dress(k.build('standing'))
++  return dress(k.build('stand' + sel))
+ }
+ /** The title: the game's own cut letters, in the game's own colours, on a rod above the sky. */
+-function title() {
+-  return make('title', (k) => {
++function title(sel = -1) {
++  return make('title' + sel, (k) => {
++    if (sel >= 0) { const w = k.when.bind(k); let n = 0; (k as any).when = (a: any, f: any) => { if (n++ === sel) w(a, f) } }
+     const tones: Tone[] = ['l1', 'l3', 'l2', 'l4']
+     const row = (s: string, cap: number, y: number, x0: number, t0: number) => { let x = x0 - textWidth(s, 'cut', cap, 0.02) / 2; const tilt = [-0.045, 0.07, -0.03, 0.06, -0.07, 0.03]; [...s].forEach((ch, i) => { const g = glyph(ch, 'cut', cap); k.when({ t0: T.title + t0 + i * 0.0012, t1: T.title + 0.014 + t0 + i * 0.0012, from: [0, -30, 0] }, () => k.lettering(() => k.at(x + g.w / 2, TOP + y, 12.4, 0, 0, tilt[i % 6]).local(() => k.at(-g.w / 2, 0, 0).local(() => { for (const q of g.islands) { k.at(0.42, -0.5, -0.9).local(() => k.extrude(q.outer, q.holes, 0.7, { ...M.ink, edge: 'ink' }, { front: 'ink' })); k.extrude(q.outer, q.holes, 1.3, { top: 'bone', lit: 'bone', mid: 'bone', dark: 'g3', under: 'g3', edge: 'ink', w: 0.22 }, { front: tones[(i + (s.length > 6 ? 0 : 2)) % 4], edges: true, w: 0.22 }) } })))); x += g.w + 0.02 * cap }) }
+     row('POP-UP', 8.7, 46, 143.6, 0); row('RACERS', 8.7, 35, 143.6, 0.004)
+@@ -367,8 +370,8 @@
+   const leaf = page(texR, 40, true), inside = page(texL, 1, false)
+   const lid = cover(); await tick()
+   const prints = print(); await tick()
+-  const stand = standing(); await tick()
+-  const name = title(), body = phone(); await tick()
++  const stands = Array.from({ length: NWHEN }, (_, i) => standing(i)); await tick()
++  const names = Array.from({ length: 12 }, (_, i) => title(i)), body = phone(); await tick()
+   const rd = road2(), wr = wear(), fans = [fan(0), fan(1)], bk = book(), yht = train(); await tick()
+ 
+   const video = document.createElement('video')
+@@ -399,10 +402,11 @@
+   const flat = new THREE.Scene(), top = new THREE.OrthographicCamera(-(W + 1.4) / 2, (W + 1.4) / 2, D / 2 + 1.2, -D / 2 - 1.2, 1, 100), twin = lid.group.clone()
+   twin.position.set(0, 0, 0); twin.visible = true; twin.traverse((o) => { o.visible = true }); flat.add(twin); flat.background = new THREE.Color(0xf4f1ea)
+   top.up.set(1, 0, 0); top.position.set(-ZC, 50, (W + 1.4) / 2); top.lookAt(-ZC, 0, (W + 1.4) / 2)
++  ;(globalThis as any).__karts = karts; (globalThis as any).__pop = { leaf, inside, screenBox, body }
+   return {
+     cover: rt.texture, kart: karts.his.group,
+     printCover(r) { r.setRenderTarget(rt); r.render(flat, top); r.setRenderTarget(null) },
+-    chunks: [[rd, 0.945, 1.506], [wr, 0.945, 1.506], [fans[0], 0.945, 1.506], [fans[1], 0.945, 1.506], [bk, 0.96, GONE], [lid, T.lay[1] - 0.001, GONE], [prints.c, T.stomp, GONE], [stand, T.stomp, GONE], [name, T.title, GONE], [body, T.phone[0], GONE], [yht, 1.35, 1.44]],
++    chunks: [[rd, 0.945, 1.506], [wr, 0.945, 1.506], [fans[0], 0.945, 1.506], [fans[1], 0.945, 1.506], [bk, 0.96, GONE], [lid, T.lay[1] - 0.001, GONE], [prints.c, T.stomp, GONE], ...stands.map((c): [any, number, number] => [c, T.stomp, GONE]), ...names.map((c): [any, number, number] => [c, T.title, GONE]), [body, T.phone[0], GONE], [yht, 1.35, 1.44]],
+     extra, textures: [map, texR, texL], video,
+     ready: () => true,
+     xray(on) { const v = on ? 1 : 0; ghost.value = v; vu.uXray.value = v; for (const k in karts) karts[k].u.uXray.value = v; for (const m of [leaf, inside]) (m.material as THREE.ShaderMaterial).uniforms.uXray.value = v },
+@@ -423,7 +427,7 @@
+       if (!race || !dt) lap = 0
+       else if (race === 1) lap = (lap + Math.min(dt, 0.05) * 0.62 + Math.PI) % (2 * Math.PI) - Math.PI
+       runners.forEach((n, i) => {
+-        const k = karts[n], q = Math.min(p, 1.232) - (t0 + (i * PACK.gap) / PACK.v), s = PACK.s0 + PACK.v * Math.max(0, q) + lap * race + 0.05 * race * Math.sin(time * 0.7 + i * 2.1), lane = [-1.4, 1.2, -0.5, 1.5, -1.1][i] * smooth(clamp(q * 90))
++        const k = karts[n], q = Math.min(p, 1.232) - (t0 + (i * PACK.gap) / PACK.v), s = PACK.s0 + PACK.v * Math.max(0, q) + ((globalThis as any).__lap ?? lap) * race + 0 * i, lane = [-1.4, 1.2, -0.5, 1.5, -1.1][i] * smooth(clamp(q * 90))
+         k.group.visible = q > 0 && p < GONE
+         const a = onLoop(s, lane), b = onLoop(s + 0.02, lane)
+         put(k, [a[0], TOP + 0.15, a[1]], Math.atan2(-(b[1] - a[1]), b[0] - a[0]), 0, 0.03 * Math.sin(s * 3), s * 30)

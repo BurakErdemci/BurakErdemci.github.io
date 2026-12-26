@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<script>
+  {
+    let choice
+    try { choice = localStorage.getItem('site-language') } catch {}
+    const first = navigator.languages?.[0] || navigator.language
+    if (!new URLSearchParams(location.search).has('tr') && (choice === 'en' || (!choice && first && !/^tr(?:-|$)/i.test(first)))) {
+      document.documentElement.dataset.redirect = ''
+      location.replace('/en' + location.pathname + location.search + location.hash)
+    }
+  }
+</script>
+<script>
+  if (!document.documentElement.hasAttribute('data-redirect')) {
+    const fallback = () => location.replace('/sade/' + location.hash)
+    if (new URLSearchParams(location.search).has('sade')) fallback()
+    else addEventListener('load', () => { if (!document.documentElement.hasAttribute('data-started')) fallback() })
+  }
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/sade/"></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Burak Erdemci · AI harness mühendisi</title>
+<meta name="description" content="Burak Erdemci. Oyunlar ve yapay zekâ ajanları için araçlar.">
+<link rel="canonical" href="https://burakerdemci.com/">
+<link rel="alternate" hreflang="tr" href="https://burakerdemci.com/">
+<link rel="alternate" hreflang="en" href="https://burakerdemci.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://burakerdemci.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burakerdemci.com/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Burak Erdemci · AI harness mühendisi">
+<meta property="og:description" content="Bana yaptığım şeylerden bir dünya kur.">
+<meta property="og:image" content="https://burakerdemci.com/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Burak Erdemci bir klavyeye basıyor; yanında &quot;Bana yaptığım şeylerden bir dünya kur&quot; yazıyor">
+<meta name="twitter:card" content="summary_large_image">
+<style>html{background:#E8001C}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#E8001C">
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/base.css">
+</head>
+<body>
+<script type="application/json" id="words">{"sentence":"Bana yaptığım şeylerden bir dünya kur.","job":"AI harness mühendisi","games":"OYUN YAPARIM","agents":"& AJANLARIN KULLANDIĞI ARAÇLARI","city":"ESKİŞEHİR","remote":"UZAKTAN ÇALIŞMAYA","move":"VE TAŞINMAYA AÇIK","clips":"KLİPLER","source":"AÇIK KAYNAK","windows":"PENCERELER","contact":"İLETİŞİM","stops":"DURAKLAR","memory":"HAFIZA","rules":"KURALLAR","tools":"ARAÇLAR","review":"DENETİM","sound":"SESLİ","silent":"SESSİZ","play":"OYNAT","pause":"DURDUR","replay":"BAŞTAN","unmute":"SESİ AÇ","mute":"SUSTUR","close":"KAPAT","beginning":"FİLMİN BAŞI","watch":"İZLE","loud":"SES PATLAYACAK","scroll":"KAYDIR, PATLASIN","brace":"HAZIR OL","edition":"İLK BASKI","next":"SIRADAKİ PROJE","together":"Birlikte ne yapalım?","undo":"GERİ AL","dont":"SAKIN!","loading":"Film yükleniyor…","auto":"OYNAT: film kendi aksın","resume":"OYNAT: film buradan kendi aksın","restart":"BAŞTAN: filmi yeniden oynat","stop":"Filmi durdur","playing":"Film kendi akıyor. Durdurmak için O tuşu.","tap":"SES: DOKUN","click":"SES İÇİN TIKLA","off":"Ses kapalı","on":"Ses açık","locked":"Tarayıcı bekliyor","back":"İlk sahneye dön","unity":"Unity için yapay zekâ ajanları","race":"Açılır kitapta kart yarışı","videos":"Kodla yapılmış dört müzik klibi","accepted":"Kabul edilen altı katkı","harness":"Ajanların çalışma düzeni","films":"Kodla yapılmış dört film","jump":"Filmdeki bölüme git","station":"Durak","go":"Git","leave":"Kapat","prompt":"Bana Unity’de\nbir platform\noyunu yap.","ai":"YAPAY ZEKÂ AJANLARI","muteHelp":"Susturmak için M tuşuna ya da Sustur düğmesine bas.","warning":"Ses patlayacak. Üç saniye sonra hazır; kendiliğinden başlamaz, ilerleyince başlar.","countdown":"Ses patlayacak. Üç saniye sonra başlıyor.","coming":"TAMAM, GELİYOR","both":"Accept both changes: ikisini de kabul et, barışsınlar","github":"GitHub’da aç","four":"Bu dört filmi de kodla yaptım.","watchFilm":"%s filmini izle","snow":"Uykusuz, karlı İstanbul’da bir pencere","reach":"Burak Erdemci ile iletişim","email":"E-posta yaz","draft":"Yazdığın satır e-posta uygulamanda taslak olarak açılır.","available":"Uzaktan çalışmaya ve taşınmaya açık.","rewind":"Geri al, filmi başa sar","subject":"Sıradaki proje","line":"BANA YAPTIĞIM ŞEYLERDEN BİR","world":"DÜNYA","last":"KUR."}</script>
+<canvas id="film" aria-hidden="true"></canvas>
+<form id="plain-route" hidden></form>
+<nav aria-label="Site">
+  <button type="button" id="akis" aria-keyshortcuts="O" aria-label="Film kendi aksın" data-face="idle"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M2 0l13 8L2 16z"/><path class="s" d="M3.6 0h4.2L6 16H1.8zM11.2 0h4.2l-1.8 16H9.4z"/></svg><span>OYNAT</span><kbd aria-hidden="true">O</kbd></button>
+  <button type="button" id="ses" aria-pressed="false" aria-keyshortcuts="M"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M0 5h4l6-5v16l-6-5H0z"/><path class="w" d="M12.5 4.2l2.2-1.3v10.2l-2.2-1.3zM16.6 1.6L19 0v16l-2.4-1.6z"/><path class="x" d="M12.4 4.6l1.7-1.7 5.6 8.5-1.7 1.7z"/></svg><span>SESİ AÇ</span><i></i></button>
+  <button type="submit" form="plain-route" name="sade" value="1" id="plain" aria-label="SADE GÖRÜNÜM">SADE<span>&nbsp;GÖRÜNÜM</span></button>
+  <button type="button" popovertarget="cv" aria-label="CV: dil seç">CV</button>
+  <button type="button" id="language" aria-label="İngilizceye geç" data-target="/en/"><span lang="tr" aria-current="true">TR</span> / <span lang="en">EN</span></button>
+  <button type="button" class="menu">MENÜ</button>
+</nav>
+<!-- Public copies: no phone number, only the post at the company. Built in ../cv. -->
+<div id="cv" popover><a href="/cv/Burak_Erdemci_CV_TR.pdf" target="_blank">TÜRKÇE<small>PDF, 1 sayfa</small></a><a href="/cv/Burak_Erdemci_CV_EN.pdf" target="_blank" lang="en">ENGLISH<small>PDF, 1 page</small></a></div>
+<div id="wait" role="status"></div>
+<main>
+  <!-- The same words the city carries, for readers who do not see the picture. -->
+  <header class="sr">
+    <h1>BURAK ERDEMCI</h1>
+    <p>OYUN YAPARIM &amp; AJANLARIN KULLANDIĞI ARAÇLARI</p>
+    <p>ESKİŞEHİR · UZAKTAN ÇALIŞMAYA VE TAŞINMAYA AÇIK</p>
+  </header>
+  <!-- What he has typed. Real text from the first moment; as soon as the picture is there, the same words stand in it, drawn. -->
+  <p class="lede"><span class="l1">BANA YAPTIĞIM ŞEYLERDEN BİR</span> <span class="l2">DÜNYA</span> <span class="l3">KUR.</span> <span class="who">BURAK ERDEMCI <b>AI harness mühendisi</b></span></p>
+  <button type="button" id="start" aria-label="Cümleyi gönder, filmi başlat" aria-keyshortcuts="Enter ArrowDown"></button>
+  <!-- Drawn on two keys of the illustration. -->
+  <button type="button" id="sesli" class="pick" aria-label="SESLİ: filmi sesle başlat" aria-keyshortcuts="1"></button>
+  <button type="button" id="sessiz" class="pick" aria-label="SESSİZ: filmi sessiz başlat" aria-keyshortcuts="2"></button>
+  <button type="button" id="oynat" class="pick" aria-label="OYNAT: film kendi aksın" aria-keyshortcuts="3 O"></button>
+  <section id="gama" aria-labelledby="gama-t">
+    <!-- Seen as the letters on top of the screen. -->
+    <h2 id="gama-t" class="sr">GAMACHINE</h2>
+    <p>Kullandığın yapay zekâ ajanları Unity editöründe birlikte oyun kuruyor. Sonra oyunu oynayıp hataları buluyor ve düzeltiyorlar.</p>
+    <p class="vesper">Good Morning, Vesper’i baştan sona Gamachine ile yaptık. <span>45 saat, 80 ajan.</span></p>
+    <div class="acts"><div><a class="go" href="https://gamachine.burakerdemci.com/">SİTEYE GİT</a><a href="https://github.com/BurakErdemci/gamachine">KODU GÖR</a><a href="https://www.youtube.com/watch?v=QNs4V43SePw" target="_blank" rel="noopener" aria-label="Good Morning, Vesper fragmanını izle (YouTube)">VESPER FRAGMANI</a></div></div>
+  </section>
+  <section id="pop" aria-labelledby="pop-t">
+    <!-- Seen as the cut-paper letters above the book. -->
+    <h2 id="pop-t" class="sr">POP-UP RACERS</h2>
+    <p>Açılır bir kitabın içinde kart yarışı. Yol, sen sürdükçe sayfadan doğruluyor. Tarayıcıda Kâğıt Kart adıyla başladı, şimdi App Store'da.</p>
+    <div class="acts"><div><a class="go" href="https://apps.apple.com/app/pop-up-racers/id6848631227">APP STORE'DAN İNDİR</a><a href="https://burakerdemci.com/kagit-kart/">TARAYICIDA OYNA (İLK SÜRÜM)</a><a href="https://github.com/BurakErdemci/kagit-kart">İLK SÜRÜMÜN KODU</a></div></div>
+    <svg class="qr" viewBox="-4 -4 41 41" role="img" aria-label="App Store QR kodu"><path fill="#F4F1EA" d="M-4 -4h41v41h-41z"/><path fill="#0A0A0A" shape-rendering="crispEdges" d="M0 0h7v1h-7zM13 0h1v1h-1zM15 0h1v1h-1zM18 0h2v1h-2zM21 0h3v1h-3zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM14 1h3v1h-3zM18 1h4v1h-4zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h4v1h-4zM19 2h1v1h-1zM22 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h6v1h-6zM16 3h2v1h-2zM20 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h5v1h-5zM14 4h1v1h-1zM16 4h5v1h-5zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM15 5h5v1h-5zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h2v1h-2zM12 7h2v1h-2zM15 7h1v1h-1zM17 7h2v1h-2zM21 7h2v1h-2zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h2v1h-2zM13 8h2v1h-2zM16 8h3v1h-3zM20 8h2v1h-2zM24 8h1v1h-1zM28 8h1v1h-1zM31 8h1v1h-1zM1 9h4v1h-4zM7 9h1v1h-1zM13 9h1v1h-1zM16 9h2v1h-2zM20 9h3v1h-3zM25 9h3v1h-3zM31 9h2v1h-2zM3 10h1v1h-1zM5 10h4v1h-4zM11 10h2v1h-2zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM26 10h2v1h-2zM30 10h1v1h-1zM32 10h1v1h-1zM4 11h2v1h-2zM10 11h1v1h-1zM12 11h4v1h-4zM17 11h1v1h-1zM21 11h1v1h-1zM25 11h2v1h-2zM28 11h1v1h-1zM31 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h2v1h-2zM25 12h3v1h-3zM29 12h1v1h-1zM32 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM10 13h2v1h-2zM13 13h4v1h-4zM21 13h2v1h-2zM26 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM1 14h2v1h-2zM6 14h2v1h-2zM11 14h2v1h-2zM14 14h4v1h-4zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h2v1h-2zM27 14h6v1h-6zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h3v1h-3zM21 15h1v1h-1zM23 15h2v1h-2zM26 15h1v1h-1zM31 15h1v1h-1zM0 16h3v1h-3zM6 16h2v1h-2zM10 16h2v1h-2zM13 16h3v1h-3zM17 16h1v1h-1zM20 16h2v1h-2zM25 16h2v1h-2zM29 16h1v1h-1zM0 17h1v1h-1zM2 17h4v1h-4zM7 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h4v1h-4zM32 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM30 18h3v1h-3zM0 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM23 19h1v1h-1zM26 19h3v1h-3zM6 20h2v1h-2zM9 20h1v1h-1zM12 20h2v1h-2zM15 20h1v1h-1zM19 20h1v1h-1zM21 20h2v1h-2zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h2v1h-2zM1 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM14 21h2v1h-2zM17 21h1v1h-1zM21 21h2v1h-2zM24 21h3v1h-3zM29 21h1v1h-1zM31 21h2v1h-2zM0 22h1v1h-1zM2 22h2v1h-2zM6 22h3v1h-3zM10 22h2v1h-2zM13 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM26 22h2v1h-2zM31 22h2v1h-2zM1 23h1v1h-1zM5 23h1v1h-1zM8 23h2v1h-2zM11 23h5v1h-5zM17 23h3v1h-3zM21 23h1v1h-1zM23 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h3v1h-3zM9 24h3v1h-3zM13 24h2v1h-2zM16 24h2v1h-2zM20 24h2v1h-2zM23 24h6v1h-6zM31 24h2v1h-2zM8 25h2v1h-2zM17 25h2v1h-2zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM32 25h1v1h-1zM0 26h7v1h-7zM10 26h1v1h-1zM12 26h3v1h-3zM16 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h3v1h-3zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM17 27h5v1h-5zM24 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h3v1h-3zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM21 28h2v1h-2zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM9 29h1v1h-1zM11 29h8v1h-8zM22 29h2v1h-2zM28 29h2v1h-2zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h4v1h-4zM18 30h1v1h-1zM24 30h2v1h-2zM28 30h3v1h-3zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h2v1h-2zM13 31h2v1h-2zM16 31h2v1h-2zM21 31h1v1h-1zM23 31h2v1h-2zM26 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM0 32h7v1h-7zM8 32h1v1h-1zM14 32h2v1h-2zM17 32h1v1h-1zM20 32h2v1h-2zM23 32h3v1h-3zM28 32h1v1h-1zM31 32h2v1h-2z"/></svg>
+  </section>
+  <!-- What the two presses print (districts/kaynak/type.ts). -->
+  <div hidden>
+    <section id="contributions">
+      <h2>AÇIK KAYNAK</h2>
+      <p>Beş projeye gönderdiğim altı katkı da kabul edildi.</p>
+      <ul>
+        <li><a href="https://github.com/CoplayDev/unity-mcp/pull/1338"><strong>unity-mcp #1338</strong><span>Unity için ajanların çizimleri karelere ayırıp canlandırabildiği bir araç yazdım.</span></a></li>
+        <li><a href="https://github.com/CoplayDev/unity-mcp/pull/1337"><strong>unity-mcp #1337</strong><span>Ajan, animasyonu modelin alt parçalarında da bulabiliyor.</span></a></li>
+        <li><a href="https://github.com/badges/shields/pull/12177"><strong>Shields #12177</strong><span>Sabit rozetler de yalnızca izin verilen ayarları kabul ediyor.</span></a></li>
+        <li><a href="https://github.com/nrwl/nx/pull/37074"><strong>Nx #37074</strong><span>Nx artık Windows’ta test raporunu doğru klasörde arıyor.</span></a></li>
+        <li><a href="https://github.com/MudBlazor/MudBlazor/pull/13840"><strong>MudBlazor #13840</strong><span>Metin kutusunda Enter’a bastığında forma son yazdığın değer gidiyor.</span></a></li>
+        <li><a href="https://github.com/krishhgg/Insomnia/pull/71"><strong>Insomnia #71</strong><span>Mac’in kapağını kapattığında ekranı kilitleyen bir seçenek ekledim.</span></a></li>
+      </ul>
+    </section>
+    <section id="tools">
+      <h2>HARNESS</h2>
+      <p>Asıl işim, kod yazan yapay zekâ ajanlarının çalışma düzenini kurmak.</p>
+      <p>Bu filmi de o sistemle yaptım.</p>
+      <h3>MIT lisansıyla yayımladığım araçlar</h3>
+      <ul>
+        <li><a href="https://github.com/BurakErdemci/codex-delegate"><strong>codex-delegate</strong><span>Bir ajan işi planlayıp kodu gözden geçiriyor, diğeri kodu yazıyor.</span></a></li>
+        <li><a href="https://github.com/BurakErdemci/jarvan-memory"><strong>jarvan-memory</strong><span>Kod yazan ajan, yeni bir oturumda önceki kararları hatırlıyor.</span></a></li>
+        <li><a href="https://github.com/BurakErdemci/claude-windows-computer-use"><strong>claude-windows-computer-use</strong><span>Ajan Windows uygulamalarını kullanıyor, kritik adımlarda senden onay istiyor.</span></a></li>
+      </ul>
+    </section>
+  </div>
+  <!-- The clips: titles are letters in the city, these words are pinned to boards that stand in it. -->
+  <section id="klip" class="board" aria-labelledby="klip-t">
+    <h2 id="klip-t" class="sr">KLİPLER</h2>
+    <p>Kod ve yapay zekâ ajanlarıyla yaptığım dört müzik klibi. Şarkılar Suno'dan, görüntü vuruşlara kilitli.</p>
+  </section>
+  <section id="klip-w" class="board" aria-labelledby="klip-w-t">
+    <h3 id="klip-w-t" class="sr"><span lang="en">YOU'RE ABSOLUTELY F****** WRONG!!!</span></h3>
+    <p>Her şeye hak veren asistanın sabrı taşıyor.</p>
+    <div class="acts"><a class="go" href="https://www.youtube.com/watch?v=sbjLHI8USWg" aria-label="YOU'RE ABSOLUTELY F****** WRONG!!!: izle">İZLE</a></div>
+  </section>
+  <section id="klip-m" class="board" aria-labelledby="klip-m-t">
+    <h3 id="klip-m-t" class="sr"><span lang="en">MERGE CONFLICT</span></h3>
+    <p>Bir kod satırı için kapışan iki kız.</p>
+    <div class="acts"><a class="go" href="https://www.youtube.com/watch?v=J37b5WfH-7w" aria-label="MERGE CONFLICT: izle">İZLE</a><a href="https://github.com/BurakErdemci/music-video-lab/tree/main/merge-conflict" aria-label="MERGE CONFLICT: kodu gör">KODU GÖR</a></div>
+  </section>
+  <section id="klip-s" class="board" aria-labelledby="klip-s-t">
+    <h3 id="klip-s-t" class="sr">HER SABAH BAŞTAN</h3>
+    <p>İnsanıyla her sabah yeniden tanışan bir yapay zekâ.</p>
+    <div class="acts"><a class="go" href="https://www.youtube.com/watch?v=j-LT1IEJDvk" aria-label="HER SABAH BAŞTAN: izle">İZLE</a><a href="https://github.com/BurakErdemci/music-video-lab/tree/main/her-sabah-bastan" aria-label="HER SABAH BAŞTAN: kodu gör">KODU GÖR</a></div>
+  </section>
+  <section id="klip-v" class="board" aria-labelledby="klip-v-t">
+    <h3 id="klip-v-t" class="sr">VORATHUL: NERFED</h3>
+    <p>Yamayla zayıflatılan son boss, tablosundan kaçıyor.</p>
+    <div class="acts"><a class="go" href="https://www.youtube.com/watch?v=QUtyszbWdDg" aria-label="VORATHUL: NERFED: izle">İZLE</a><a href="https://github.com/BurakErdemci/music-video-lab/tree/main/vorathul-nerfed" aria-label="VORATHUL: NERFED: kodu gör">KODU GÖR</a></div>
+  </section>
+  <div id="scroll" aria-hidden="true"></div>
+</main>
+<script type="module" src="/src/entry.ts"></script>
+</body>
+</html>

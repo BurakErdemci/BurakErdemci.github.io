@@ -1,0 +1,645 @@
+{
+ "unit": 512,
+ "sheets": {
+  "run": {
+   "src": "runner-run.webp",
+   "size": [
+    2048,
+    1536
+   ]
+  },
+  "acts": {
+   "src": "runner-acts.webp",
+   "size": [
+    2048,
+    1940
+   ]
+  },
+  "kart": {
+   "src": "runner-kart.webp",
+   "size": [
+    2048,
+    704
+   ],
+   "lazy": true
+  },
+  "face": {
+   "src": "runner-face.webp",
+   "size": [
+    532,
+    544
+   ],
+   "lazy": true
+  }
+ },
+ "sheetOrder": [
+  "run",
+  "acts",
+  "kart",
+  "face"
+ ],
+ "frames": {
+  "run-back-6": [
+   2,
+   2,
+   282,
+   545,
+   147.1,
+   519.8
+  ],
+  "run-back-2": [
+   288,
+   2,
+   317,
+   543,
+   119.5,
+   514.2
+  ],
+  "run-side-2": [
+   609,
+   2,
+   428,
+   507,
+   200.5,
+   500.2
+  ],
+  "run-back-5": [
+   1041,
+   2,
+   264,
+   507,
+   91.1,
+   500.5
+  ],
+  "run-side-6": [
+   1309,
+   2,
+   425,
+   501,
+   211.4,
+   498.0
+  ],
+  "run-back-1": [
+   1738,
+   2,
+   277,
+   501,
+   96.9,
+   494.2
+  ],
+  "run-back-7": [
+   2,
+   551,
+   291,
+   492,
+   160.2,
+   530.1
+  ],
+  "run-back-4": [
+   297,
+   551,
+   315,
+   488,
+   139.9,
+   498.3
+  ],
+  "run-side-0": [
+   616,
+   551,
+   419,
+   487,
+   192.1,
+   480.2
+  ],
+  "run-side-1": [
+   1039,
+   551,
+   307,
+   487,
+   89.7,
+   480.2
+  ],
+  "run-side-4": [
+   1350,
+   551,
+   424,
+   484,
+   194.7,
+   477.6
+  ],
+  "run-side-5": [
+   2,
+   1047,
+   310,
+   484,
+   115.9,
+   477.6
+  ],
+  "run-back-3": [
+   316,
+   1047,
+   351,
+   478,
+   159.0,
+   525.7
+  ],
+  "run-back-0": [
+   671,
+   1047,
+   272,
+   473,
+   137.4,
+   494.0
+  ],
+  "run-side-3": [
+   947,
+   1047,
+   516,
+   446,
+   248.1,
+   514.4
+  ],
+  "run-side-7": [
+   1467,
+   1047,
+   550,
+   425,
+   277.9,
+   516.1
+  ],
+  "leap-fall": [
+   2,
+   2,
+   384,
+   565,
+   183.0,
+   558.3
+  ],
+  "stomp-proud": [
+   390,
+   2,
+   266,
+   555,
+   153.5,
+   547.8
+  ],
+  "leap-takeoff": [
+   660,
+   2,
+   445,
+   549,
+   166.3,
+   541.3
+  ],
+  "perch-1": [
+   1109,
+   2,
+   256,
+   546,
+   160.9,
+   538.5
+  ],
+  "perch-0": [
+   1369,
+   2,
+   256,
+   545,
+   160.6,
+   537.5
+  ],
+  "leap-rise": [
+   1629,
+   2,
+   305,
+   512,
+   46.2,
+   504.9
+  ],
+  "stomp-rise": [
+   2,
+   571,
+   262,
+   494,
+   137.2,
+   487.3
+  ],
+  "stomp-up": [
+   268,
+   571,
+   364,
+   480,
+   218.8,
+   473.5
+  ],
+  "ride-back-0": [
+   636,
+   571,
+   311,
+   477,
+   147.1,
+   469.4
+  ],
+  "ride-back-1": [
+   951,
+   571,
+   316,
+   477,
+   146.8,
+   469.4
+  ],
+  "ride-back-2": [
+   1271,
+   571,
+   331,
+   477,
+   147.0,
+   469.4
+  ],
+  "ride-back-3": [
+   1606,
+   571,
+   349,
+   477,
+   147.3,
+   469.4
+  ],
+  "ride-side-0": [
+   2,
+   1069,
+   461,
+   452,
+   171.1,
+   444.7
+  ],
+  "ride-side-1": [
+   467,
+   1069,
+   461,
+   452,
+   171.1,
+   444.7
+  ],
+  "ride-side-3": [
+   932,
+   1069,
+   450,
+   452,
+   171.0,
+   444.7
+  ],
+  "ride-side-2": [
+   1386,
+   1069,
+   462,
+   451,
+   171.4,
+   444.7
+  ],
+  "leap-tuck": [
+   2,
+   1525,
+   316,
+   411,
+   112.6,
+   404.7
+  ],
+  "leap-stretch": [
+   322,
+   1525,
+   568,
+   401,
+   270.0,
+   394.2
+  ],
+  "stomp-hit": [
+   894,
+   1525,
+   364,
+   377,
+   258.2,
+   371.1
+  ],
+  "leap-land": [
+   1262,
+   1525,
+   407,
+   375,
+   223.3,
+   367.9
+  ],
+  "jump-in-0": [
+   2,
+   2,
+   362,
+   477,
+   92.1,
+   460.7
+  ],
+  "jump-in-1": [
+   368,
+   2,
+   349,
+   404,
+   104.4,
+   298.9
+  ],
+  "drive-back-3": [
+   721,
+   2,
+   240,
+   351,
+   114.3,
+   350.1
+  ],
+  "jump-in-2": [
+   965,
+   2,
+   235,
+   246,
+   79.8,
+   245.2
+  ],
+  "drive-back-0": [
+   1204,
+   2,
+   216,
+   224,
+   100.3,
+   222.7
+  ],
+  "drive-side-0": [
+   1424,
+   2,
+   236,
+   222,
+   86.9,
+   220.3
+  ],
+  "drive-back-1": [
+   1664,
+   2,
+   214,
+   221,
+   110.2,
+   219.4
+  ],
+  "drive-side-2": [
+   2,
+   483,
+   227,
+   219,
+   78.0,
+   217.8
+  ],
+  "drive-side-3": [
+   233,
+   483,
+   224,
+   217,
+   87.1,
+   215.3
+  ],
+  "drive-back-2": [
+   461,
+   483,
+   229,
+   214,
+   101.1,
+   212.2
+  ],
+  "drive-side-1": [
+   694,
+   483,
+   228,
+   195,
+   91.2,
+   193.2
+  ],
+  "face-up-1": [
+   2,
+   2,
+   172,
+   539,
+   90.4,
+   533.3
+  ],
+  "face-up-2": [
+   178,
+   2,
+   172,
+   539,
+   90.5,
+   533.3
+  ],
+  "face-up": [
+   354,
+   2,
+   172,
+   537,
+   90.3,
+   531.5
+  ]
+ },
+ "sheetOf": {
+  "run-back-6": "run",
+  "run-back-2": "run",
+  "run-side-2": "run",
+  "run-back-5": "run",
+  "run-side-6": "run",
+  "run-back-1": "run",
+  "run-back-7": "run",
+  "run-back-4": "run",
+  "run-side-0": "run",
+  "run-side-1": "run",
+  "run-side-4": "run",
+  "run-side-5": "run",
+  "run-back-3": "run",
+  "run-back-0": "run",
+  "run-side-3": "run",
+  "run-side-7": "run",
+  "leap-fall": "acts",
+  "stomp-proud": "acts",
+  "leap-takeoff": "acts",
+  "perch-1": "acts",
+  "perch-0": "acts",
+  "leap-rise": "acts",
+  "stomp-rise": "acts",
+  "stomp-up": "acts",
+  "ride-back-0": "acts",
+  "ride-back-1": "acts",
+  "ride-back-2": "acts",
+  "ride-back-3": "acts",
+  "ride-side-0": "acts",
+  "ride-side-1": "acts",
+  "ride-side-3": "acts",
+  "ride-side-2": "acts",
+  "leap-tuck": "acts",
+  "leap-stretch": "acts",
+  "stomp-hit": "acts",
+  "leap-land": "acts",
+  "jump-in-0": "kart",
+  "jump-in-1": "kart",
+  "drive-back-3": "kart",
+  "jump-in-2": "kart",
+  "drive-back-0": "kart",
+  "drive-side-0": "kart",
+  "drive-back-1": "kart",
+  "drive-side-2": "kart",
+  "drive-side-3": "kart",
+  "drive-back-2": "kart",
+  "drive-side-1": "kart",
+  "face-up-1": "face",
+  "face-up-2": "face",
+  "face-up": "face"
+ },
+ "clips": {
+  "run-side": {
+   "frames": [
+    "run-side-0",
+    "run-side-1",
+    "run-side-2",
+    "run-side-3",
+    "run-side-4",
+    "run-side-5",
+    "run-side-6",
+    "run-side-7"
+   ],
+   "fps": 12,
+   "loop": true,
+   "stride": 2.68
+  },
+  "run-back": {
+   "frames": [
+    "run-back-0",
+    "run-back-1",
+    "run-back-2",
+    "run-back-3",
+    "run-back-4",
+    "run-back-5",
+    "run-back-6",
+    "run-back-7"
+   ],
+   "fps": 12,
+   "loop": true,
+   "stride": 2.68
+  },
+  "leap": {
+   "frames": [
+    "leap-takeoff",
+    "leap-stretch",
+    "leap-tuck",
+    "leap-fall",
+    "leap-land",
+    "leap-rise"
+   ],
+   "fps": 8,
+   "loop": false,
+   "stride": 0
+  },
+  "ride-back": {
+   "frames": [
+    "ride-back-1",
+    "ride-back-2",
+    "ride-back-3",
+    "ride-back-2"
+   ],
+   "fps": 8,
+   "loop": true,
+   "stride": 0
+  },
+  "ride-side": {
+   "frames": [
+    "ride-side-0",
+    "ride-side-1",
+    "ride-side-2",
+    "ride-side-3"
+   ],
+   "fps": 8,
+   "loop": true,
+   "stride": 0
+  },
+  "perch": {
+   "frames": [
+    "perch-0",
+    "perch-1"
+   ],
+   "fps": 1.5,
+   "loop": true,
+   "stride": 0
+  },
+  "stomp": {
+   "frames": [
+    "stomp-up",
+    "stomp-hit",
+    "stomp-rise",
+    "stomp-proud"
+   ],
+   "fps": 8,
+   "loop": false,
+   "stride": 0
+  },
+  "jump-in": {
+   "frames": [
+    "jump-in-0",
+    "jump-in-1",
+    "jump-in-2"
+   ],
+   "fps": 8,
+   "loop": false,
+   "stride": 0
+  },
+  "drive-back": {
+   "frames": [
+    "drive-back-0",
+    "drive-back-1",
+    "drive-back-2",
+    "drive-back-3"
+   ],
+   "fps": 0,
+   "loop": false,
+   "stride": 0
+  },
+  "drive-side": {
+   "frames": [
+    "drive-side-0",
+    "drive-side-1",
+    "drive-side-2"
+   ],
+   "fps": 0,
+   "loop": false,
+   "stride": 0
+  },
+  "face-up": {
+   "frames": [
+    "face-up",
+    "face-up-1",
+    "face-up-2",
+    "face-up-1"
+   ],
+   "fps": 4,
+   "loop": true,
+   "stride": 0
+  }
+ },
+ "kart": {
+  "unitsPerBody": 2.0,
+  "rimAboveHip": 0.055,
+  "wheel": {
+   "forward": 0.22,
+   "up": 0.1,
+   "halfGrip": 0.06
+  },
+  "cutAtRim": [
+   "jump-in-2",
+   "drive-back-0",
+   "drive-back-1",
+   "drive-back-2",
+   "drive-back-3",
+   "drive-side-0",
+   "drive-side-1",
+   "drive-side-2",
+   "drive-side-3"
+  ],
+  "note": "kart poses: pivot = seat centre on the cockpit rim. unitsPerBody: 1 body height = 2.0 units of the Kagit Kart model. wheel is measured from the pivot, in body heights"
+ }
+}
