@@ -1,0 +1,1 @@
+import{E as e,i,n}from"./districts-OKyWeoN4.js";var r={gamachine:[[i.glass,`#gamachine`],[i.editor,`#vesper`],[1/0,`#gamachine`]],klipler:[[e.w.on,`#klipler`],[e.m.on,`#yaw`],[e.s.on,`#merge`],[e.v.on,`#sabah`],[1/0,`#vorathul`]]};function t(e){let i=[...n].reverse().find(i=>i.start<e-1e-5);return i?r[i.id]?.find(([i])=>e<i)?.[1]??`#/`+i.id:``}export{t as station};

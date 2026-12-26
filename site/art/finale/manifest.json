@@ -1,0 +1,99 @@
+{
+  "canvas": [
+    3072,
+    2048
+  ],
+  "layers": {
+    "room": {
+      "src": "room.webp",
+      "z": 0,
+      "pivot": [
+        1536,
+        600
+      ]
+    },
+    "desk": {
+      "src": "desk.webp",
+      "z": 2,
+      "pivot": [
+        1010,
+        1500
+      ]
+    },
+    "items": {
+      "src": "items.webp",
+      "z": 3,
+      "pivot": [
+        900,
+        1700
+      ]
+    },
+    "body-away": {
+      "src": "body-away.webp",
+      "z": 4,
+      "pivot": [
+        2500,
+        2048
+      ]
+    },
+    "body-turned": {
+      "src": "body-turned.webp",
+      "z": 4,
+      "pivot": [
+        2500,
+        2048
+      ]
+    },
+    "chair": {
+      "src": "chair.webp",
+      "z": 5,
+      "pivot": [
+        2540,
+        2048
+      ]
+    }
+  },
+  "screen": {
+    "quad": [
+      [
+        303.1,
+        459.4
+      ],
+      [
+        1750.7,
+        546.3
+      ],
+      [
+        1761.1,
+        1279.1
+      ],
+      [
+        301.6,
+        1337.1
+      ]
+    ],
+    "z": 1,
+    "order": "top left, top right, bottom right, bottom left",
+    "bleed": 6,
+    "placeholder": "#0A0A0A",
+    "note": "the desk layer has a real hole here: draw the live picture behind it, pushed out by bleed px on every side, and the bezel ink covers the edge"
+  },
+  "states": {
+    "away": [
+      "room",
+      "screen",
+      "desk",
+      "items",
+      "body-away",
+      "chair"
+    ],
+    "turned": [
+      "room",
+      "screen",
+      "desk",
+      "items",
+      "body-turned",
+      "chair"
+    ]
+  }
+}

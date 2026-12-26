@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://burakerdemci.com/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://burakerdemci.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://burakerdemci.com/en/"/>
+  </url>
+  <url>
+    <loc>https://burakerdemci.com/en/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://burakerdemci.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://burakerdemci.com/en/"/>
+  </url>
+  <url>
+    <loc>https://burakerdemci.com/sade/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://burakerdemci.com/sade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://burakerdemci.com/en/sade/"/>
+  </url>
+  <url>
+    <loc>https://burakerdemci.com/en/sade/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://burakerdemci.com/sade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://burakerdemci.com/en/sade/"/>
+  </url>
+  <url>
+    <loc>https://burakerdemci.com/pop-up-racers/</loc>
+  </url>
+</urlset>
