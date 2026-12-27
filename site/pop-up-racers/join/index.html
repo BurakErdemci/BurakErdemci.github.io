@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#73b5cd">
+<title>Pop-Up Racers — Race Invite</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pop-Up Racers — You're invited to race">
+<meta property="og:description" content="Your friend sent you a race invitation in Pop-Up Racers. Open this link on iPhone to join the room.">
+<meta property="og:url" content="https://burakerdemci.com/pop-up-racers/join/">
+<meta property="og:image" content="https://burakerdemci.com/pop-up-racers/join/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pop-Up Racers — You're invited to race">
+<meta name="twitter:description" content="Your friend sent you a race invitation in Pop-Up Racers. Open this link on iPhone to join the room.">
+<meta name="twitter:image" content="https://burakerdemci.com/pop-up-racers/join/og.jpg">
+<style>
+:root{
+  --ink:#2d2a32;
+  --muted:#514942;
+  --paper:#f3ead3;
+  --hi:#faf4e4;
+  --red:#cb3d31;
+  --red-stamp:#e14a3c;
+  --blue:#52759c;
+  --green:#246b53;
+  --gold:#f2c14e;
+  --cloth:#24434d;
+  --print:
+    repeating-linear-gradient(115deg,#2d2a3208 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(23deg,#ffffff20 0 2px,transparent 2px 11px);
+  --edge:repeating-linear-gradient(115deg,#ce483b 0 11px,#faf4e4 11px 16px,#52759c 16px 27px,#faf4e4 27px 32px);
+  --shadow:drop-shadow(3px 4px 0 #2d2a32d9);
+  --shadow-lg:drop-shadow(5px 6px 0 #2d2a32cf);
+  --dk:polygon(
+    0.4% 1.2%, 9% 0.3%, 21% 1.1%, 34% 0.2%, 49% 1.0%, 64% 0.3%, 79% 1.0%, 92% 0.2%, 99.6% 1.1%,
+    99.1% 14%, 99.9% 29%, 99.2% 48%, 99.9% 68%, 99.1% 86%, 99.7% 98.8%,
+    91% 99.7%, 77% 98.9%, 62% 99.8%, 46% 99.0%, 31% 99.7%, 16% 98.9%, 5% 99.7%, 0.3% 98.7%,
+    0.9% 84%, 0.1% 65%, 0.8% 46%, 0.1% 27%, 0.8% 12%
+  );
+  --dk-btn:polygon(
+    1.1% 2.5%, 14% 0.6%, 31% 2.4%, 50% 0.4%, 71% 2.2%, 88% 0.7%, 99.1% 2.4%,
+    98.4% 26%, 99.8% 52%, 98.5% 78%, 99.3% 97.6%,
+    85% 99.3%, 66% 97.5%, 47% 99.4%, 27% 97.6%, 10% 99.2%, 0.9% 97.4%,
+    1.6% 73%, 0.2% 48%, 1.5% 24%
+  );
+  --dk-tape:polygon(
+    0% 6%, 20% 0%, 45% 8%, 72% 1%, 100% 7%,
+    98% 50%, 100% 93%, 76% 100%, 48% 92%, 22% 99%, 0% 94%, 2% 48%
+  );
+  --font-ui:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-stamp:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  min-height:100%;
+  height:100%;
+  color:var(--ink);
+  font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  background:var(--cloth);
+}
+
+/* Full-bleed pop-up book stage */
+.stage{
+  position:relative;
+  min-height:100dvh;
+  min-height:100vh;
+  width:100%;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:
+    max(12px,env(safe-area-inset-top))
+    max(14px,env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom))
+    max(14px,env(safe-area-inset-left));
+  background:
+    repeating-linear-gradient(117deg,#292d360d 0 1px,transparent 1px 4px),
+    linear-gradient(180deg,#73b5cd 0%,#9cc9d2 38%,#d1e1d7 76%,#e8dfc8 100%);
+  isolation:isolate;
+}
+
+/* Center open-book spine crease */
+.stage::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    transparent 48.2%,
+    rgba(55,62,73,.14) 50%,
+    rgba(255,253,233,.48) 50.15%,
+    transparent 53.5%,
+    transparent 100%);
+}
+
+/* Diagonal sunbeam wash */
+.stage::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:linear-gradient(172deg,transparent 18%,rgba(249,241,220,.16) 18.1%,rgba(249,241,220,.16) 44%,transparent 44.1%);
+}
+
+.world-sky{
+  position:fixed;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:max(100vw,780px);
+  height:auto;
+  max-height:58vh;
+  pointer-events:none;
+  z-index:0;
+}
+
+.world-ground{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:max(100vw,820px);
+  height:auto;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* Brand header strip */
+.brand-bar{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:560px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.brand-pill{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:6px 15px 6px 8px;
+  text-decoration:none;
+  color:var(--ink);
+  min-height:44px;
+  filter:var(--shadow);
+  isolation:isolate;
+  transform:rotate(-1deg);
+  transition:transform .14s ease;
+}
+.brand-pill::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--print),var(--hi);
+  clip-path:var(--dk-btn);
+}
+.brand-pill:hover{transform:rotate(-1deg) translateY(-1px)}
+.brand-pill:active{transform:rotate(-1deg) translate(1px,2px)}
+.brand-pill:focus-visible{outline:3px solid #9d231d;outline-offset:3px}
+
+.brand-icon{
+  width:30px;
+  height:30px;
+  flex:none;
+  border:1.5px solid var(--ink);
+  box-shadow:1.5px 2px 0 var(--ink);
+  background:var(--cloth);
+  display:block;
+}
+.brand-name{
+  font-family:var(--font-stamp);
+  font-weight:900;
+  font-size:16px;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  color:var(--red);
+  text-shadow:1px 1.5px 0 rgba(45,42,50,.22);
+}
+
+/* Main airmail container */
+.main{
+  position:relative;
+  z-index:3;
+  width:100%;
+  max-width:460px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1 1 auto;
+  padding:8px 0;
+}
+
+/* Masking tape + airmail envelope card */
+.card-wrap{
+  position:relative;
+  width:100%;
+  animation:pop-rise .52s cubic-bezier(.22,.82,.3,1) both;
+  transform-origin:50% 92%;
+}
+
+/* Subtle opened envelope flap behind top of card */
+.flap-back{
+  position:absolute;
+  top:-24px;
+  left:10%;
+  right:10%;
+  height:32px;
+  z-index:0;
+  pointer-events:none;
+  filter:drop-shadow(2px 2px 0 #2d2a3288);
+}
+.flap-back::before{
+  content:'';
+  display:block;
+  width:100%;
+  height:100%;
+  background:linear-gradient(180deg,#d8c69d,#c9b385);
+  clip-path:polygon(50% 0%,100% 100%,0% 100%);
+}
+
+/* Soaring paper plane accent tucked to top-right */
+.plane-accent{
+  position:absolute;
+  top:-22px;
+  right:-10px;
+  width:78px;
+  height:35px;
+  z-index:5;
+  pointer-events:none;
+  transform:rotate(-11deg);
+  filter:drop-shadow(2px 3px 0 #2d2a3288);
+}
+
+.mailcard{
+  position:relative;
+  z-index:2;
+  width:100%;
+  padding:22px 20px 20px;
+  filter:var(--shadow-lg);
+  isolation:isolate;
+  transform:rotate(-.65deg);
+}
+
+/* Torn cream paper base */
+.mailcard::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:var(--print),var(--hi);
+  clip-path:var(--dk);
+}
+
+/* Top & bottom red-blue airmail stripe frame */
+.mailcard::after{
+  content:'';
+  position:absolute;
+  left:6px;
+  right:6px;
+  top:5px;
+  bottom:5px;
+  z-index:-1;
+  background:var(--edge);
+  clip-path:polygon(
+    0 0,100% 0,100% 100%,0 100%,
+    0 calc(100% - 7px),100% calc(100% - 7px),
+    100% 7px,0 7px
+  );
+  pointer-events:none;
+}
+
+/* Translucent masking tape at top center */
+.tape{
+  position:absolute;
+  top:-11px;
+  left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  width:92px;
+  height:21px;
+  z-index:6;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(75deg,#c9ae7299 0 1px,transparent 1px 4px),
+    rgba(235,216,163,.76);
+  clip-path:var(--dk-tape);
+}
+
+/* Perforated postage stamp in top-right */
+.stamp-badge{
+  position:absolute;
+  top:18px;
+  right:16px;
+  width:46px;
+  height:52px;
+  padding:4px;
+  background:var(--hi);
+  border:2px dashed #8a7b67;
+  transform:rotate(5deg);
+  box-shadow:2px 2px 0 rgba(45,42,50,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+}
+.stamp-badge svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+/* Inner layout of card */
+.card-body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:11px;
+}
+
+.invite-head{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  width:100%;
+}
+
+.envelope-art{
+  width:96px;
+  height:66px;
+  display:block;
+  filter:drop-shadow(2px 3px 0 rgba(45,42,50,.34));
+  transform:rotate(-2deg);
+}
+
+.kicker{
+  margin:0;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--ink);
+}
+
+.subtitle{
+  margin:0;
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--muted);
+  max-width:34ch;
+}
+
+/* Big stamped 6-digit room code (also a one-tap copy button) */
+.code-section{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  width:100%;
+}
+
+.code-btn{
+  position:relative;
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:220px;
+  min-height:66px;
+  padding:8px 18px 9px;
+  border:2px dashed #9d8b74;
+  background:rgba(255,248,228,.75);
+  cursor:pointer;
+  color:var(--ink);
+  font:inherit;
+  transition:transform .12s ease,background-color .15s ease,border-color .15s ease;
+}
+.code-btn:hover{
+  background:#fff6d6;
+  border-color:var(--ink);
+  transform:translateY(-1px);
+}
+.code-btn:active{
+  transform:translate(1px,2px) scale(.985);
+}
+.code-btn:focus-visible{
+  outline:3px solid #9d231d;
+  outline-offset:3px;
+}
+.code-btn.is-copied{
+  background:#e7f4ec;
+  border-color:var(--green);
+  border-style:solid;
+}
+
+.code-digits{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  font-family:var(--font-stamp);
+  font-size:clamp(38px,11vw,52px);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:1px;
+  font-variant-numeric:tabular-nums;
+}
+
+.code-digits span{
+  display:inline-block;
+  color:var(--red-stamp);
+  -webkit-text-stroke:3.2px var(--ink);
+  paint-order:stroke fill;
+  text-shadow:2px 3px 0 var(--ink);
+  transform:rotate(var(--r,0deg)) translateY(var(--y,0px));
+}
+.code-digits span:nth-child(1){--r:-2.6deg;--y:0px}
+.code-digits span:nth-child(2){--r:1.8deg;--y:-1px}
+.code-digits span:nth-child(3){--r:-1.4deg;--y:1px}
+.code-digits span:nth-child(4){--r:2.3deg;--y:-1px}
+.code-digits span:nth-child(5){--r:-1.9deg;--y:1px}
+.code-digits span:nth-child(6){--r:1.5deg;--y:0px}
+
+.copy-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--ink);
+}
+.code-btn.is-copied .copy-pill{
+  color:var(--green);
+}
+.copy-pill svg{
+  width:15px;
+  height:15px;
+  flex:none;
+}
+
+/* Clipboard fallback box (hidden unless clipboard fails) */
+.fallback-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  width:100%;
+  padding:8px 10px;
+  background:#fff4d0;
+  border:1.5px solid var(--ink);
+  font-size:13px;
+  font-weight:700;
+}
+.fallback-input{
+  width:118px;
+  min-height:36px;
+  padding:4px 8px;
+  font-family:var(--font-stamp);
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-align:center;
+  color:var(--ink);
+  background:var(--hi);
+  border:2px solid var(--ink);
+}
+.fallback-input:focus-visible{
+  outline:3px solid #9d231d;
+  outline-offset:2px;
+}
+
+/* Stamped title for no-code state */
+.nocode-title{
+  margin:2px 0 0;
+  font-family:var(--font-stamp);
+  font-size:clamp(28px,8vw,38px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:.8px;
+  color:var(--red-stamp);
+  -webkit-text-stroke:2.6px var(--ink);
+  paint-order:stroke fill;
+  text-shadow:2px 3px 0 var(--ink);
+  transform:rotate(-1deg);
+}
+
+/* Dashed paper divider */
+.divider{
+  width:100%;
+  border:0;
+  border-top:1.5px dashed #82725e;
+  margin:2px 0;
+}
+
+/* Platform notice slip (for computer / Android) */
+.platform-note{
+  width:100%;
+  padding:9px 12px;
+  background:var(--gold);
+  border:1.5px solid var(--ink);
+  box-shadow:2px 3px 0 var(--ink);
+  transform:rotate(.5deg);
+  text-align:center;
+}
+.platform-note strong{
+  display:block;
+  font-size:14px;
+  font-weight:900;
+  color:var(--ink);
+  line-height:1.3;
+}
+.platform-note span{
+  display:block;
+  margin-top:2px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.35;
+}
+
+/* Actions area */
+.actions{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:48px;
+  padding:10px 18px;
+  border:0;
+  background:none;
+  text-decoration:none;
+  font-family:var(--font-ui);
+  font-size:16px;
+  font-weight:850;
+  line-height:1.2;
+  cursor:pointer;
+  filter:var(--shadow);
+  isolation:isolate;
+  transition:transform .12s ease;
+  --base:var(--hi);
+  color:var(--ink);
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--print),var(--base);
+  clip-path:var(--dk-btn);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translate(1px,2px) scale(.98)}
+.btn:focus-visible{outline:3px solid #9d231d;outline-offset:3px}
+
+.btn svg{
+  width:19px;
+  height:19px;
+  flex:none;
+}
+
+.btn-primary{
+  --base:var(--red);
+  color:var(--hi);
+  min-height:52px;
+  font-size:17px;
+  transform:rotate(-.5deg);
+}
+.btn-primary:hover{transform:rotate(-.5deg) translateY(-1px)}
+.btn-primary:active{transform:rotate(-.5deg) translate(1px,2px) scale(.98)}
+
+.btn-secondary{
+  --base:#efe2c4;
+  color:var(--ink);
+  transform:rotate(.4deg);
+}
+.btn-secondary:hover{transform:rotate(.4deg) translateY(-1px)}
+.btn-secondary:active{transform:rotate(.4deg) translate(1px,2px) scale(.98)}
+
+.btn-gold{
+  --base:var(--gold);
+  color:var(--ink);
+  transform:rotate(-.4deg);
+}
+.btn-gold:hover{transform:rotate(-.4deg) translateY(-1px)}
+.btn-gold:active{transform:rotate(-.4deg) translate(1px,2px) scale(.98)}
+
+.btn-copied{
+  --base:var(--green);
+  color:var(--hi);
+}
+
+.hint-line{
+  margin:1px 0 0;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.38;
+  color:var(--muted);
+}
+.hint-line strong{
+  color:var(--ink);
+  font-weight:850;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+/* Footer sitting on the open book page, flanking the red bookmark ribbon */
+.footer{
+  position:relative;
+  z-index:3;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:38px;
+  width:min(100%,340px);
+  flex-shrink:0;
+  padding:2px 0;
+}
+.footer a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:6px 12px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1.5px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.footer a:first-child{justify-self:end}
+.footer a:last-child{justify-self:start}
+.footer a:hover{
+  background:rgba(250,244,228,.85);
+}
+.footer a:focus-visible{
+  outline:3px solid #9d231d;
+  outline-offset:2px;
+}
+
+/* Screen reader live status */
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+[hidden]{display:none !important}
+
+/* Animations */
+@keyframes pop-rise{
+  0%{transform:perspective(850px) rotateX(-24deg) translateY(18px);opacity:0}
+  65%{transform:perspective(850px) rotateX(3deg) translateY(-2px);opacity:1}
+  100%{transform:none;opacity:1}
+}
+
+/* Landscape phone & short viewport layout (e.g. 844x390) */
+@media (max-height:500px) and (min-width:540px){
+  .stage{
+    padding:10px max(16px,env(safe-area-inset-right)) 2px max(16px,env(safe-area-inset-left));
+    justify-content:space-between;
+    gap:2px;
+  }
+  .brand-bar{
+    position:fixed;
+    top:8px;
+    left:max(14px,env(safe-area-inset-left));
+    width:auto;
+    justify-content:flex-start;
+  }
+  .brand-pill{
+    padding:4px 12px 4px 6px;
+    min-height:44px;
+  }
+  .brand-icon{width:26px;height:26px}
+  .brand-name{font-size:14px}
+
+  .main{
+    max-width:610px;
+    padding:4px 0 0;
+    flex:1 1 auto;
+  }
+  .flap-back{display:none}
+  .plane-accent{
+    top:-16px;
+    right:-26px;
+    width:72px;
+    height:32px;
+  }
+  .tape{
+    top:-9px;
+    width:78px;
+    height:17px;
+  }
+  .mailcard{
+    padding:16px 20px 14px;
+  }
+  .stamp-badge{
+    top:14px;
+    right:14px;
+    width:40px;
+    height:45px;
+  }
+  .card-body{
+    gap:8px;
+  }
+  .invite-top-row{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    width:100%;
+    padding-right:34px;
+  }
+  .invite-head{
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    width:auto;
+    gap:14px;
+  }
+  .envelope-art{
+    width:84px;
+    height:58px;
+    flex:none;
+  }
+  .code-section{
+    width:auto;
+    align-items:flex-start;
+    gap:3px;
+  }
+  .code-section.is-centered{
+    align-items:center;
+  }
+  .code-btn{
+    flex-direction:row;
+    gap:12px;
+    min-width:0;
+    min-height:54px;
+    padding:6px 14px;
+  }
+  .code-digits{
+    font-size:38px;
+  }
+  .subtitle{
+    font-size:13.5px;
+  }
+  .nocode-title{
+    font-size:30px;
+  }
+  .divider{
+    margin:0;
+  }
+  .platform-note{
+    padding:6px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .platform-note strong,.platform-note span{
+    display:inline;
+    margin:0;
+    font-size:13px;
+  }
+  .actions{
+    flex-direction:row;
+    gap:12px;
+  }
+  .btn,.btn-primary{
+    min-height:46px;
+    padding:8px 14px;
+    font-size:15px;
+  }
+  .hint-line{
+    font-size:12.5px;
+    margin:0;
+  }
+  .footer{
+    padding:0;
+  }
+  .footer a{
+    min-height:44px;
+    padding:4px 10px;
+    font-size:12.5px;
+  }
+}
+
+/* Desktop / spacious viewports (e.g. 1280x800) */
+@media (min-width:760px) and (min-height:580px){
+  .main{
+    max-width:560px;
+  }
+  .mailcard{
+    padding:26px 30px 24px;
+  }
+  .stamp-badge{
+    top:20px;
+    right:20px;
+    width:52px;
+    height:58px;
+  }
+  .envelope-art{
+    width:110px;
+    height:74px;
+  }
+  .code-digits{
+    font-size:54px;
+  }
+  .actions{
+    flex-direction:row;
+    gap:14px;
+  }
+  .btn{
+    min-height:52px;
+    white-space:nowrap;
+  }
+  .plane-accent{
+    width:96px;
+    height:42px;
+    top:-26px;
+    right:-24px;
+  }
+}
+
+/* Compact portrait screens (360px / 375x667) */
+@media (max-height:700px) and (max-width:539px){
+  .stage{
+    padding-top:max(8px,env(safe-area-inset-top));
+    padding-bottom:max(4px,env(safe-area-inset-bottom));
+  }
+  .mailcard{
+    padding:18px 16px 16px;
+  }
+  .card-body{
+    gap:8px;
+  }
+  .envelope-art{
+    width:82px;
+    height:56px;
+  }
+  .stamp-badge{
+    width:40px;
+    height:46px;
+    top:15px;
+    right:12px;
+  }
+  .code-btn{
+    min-height:58px;
+    padding:6px 14px 7px;
+  }
+  .code-digits{
+    font-size:42px;
+  }
+  .btn,.btn-primary{
+    min-height:46px;
+    padding:8px 14px;
+    font-size:15.5px;
+  }
+  .actions{
+    gap:8px;
+  }
+  .subtitle,.hint-line{
+    font-size:13px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- Upper pop-up book sky: sun, paper clouds, dashed flight trail (adapted from onlineArt.js) -->
+  <svg class="world-sky" viewBox="0 0 844 210" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="sun-grain" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-18)">
+        <circle cx="3" cy="3" r="1.12" fill="#543d47" opacity=".15"/>
+      </pattern>
+    </defs>
+    <!-- Cut-paper sun with alternating rays -->
+    <g transform="translate(568 92) rotate(6)" stroke="#6d553b" stroke-width=".85">
+      <path transform="rotate(0)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(24)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(48)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(72)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(96)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(120)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(144)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(168)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(192)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(216)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(240)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(264)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(288)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <path transform="rotate(312)" fill="#f2c158" d="M-4 -32L-8 -53H6L4 -32Z"/>
+      <path transform="rotate(336)" fill="#f2c158" d="M-4 -32L-8 -62H6L4 -32Z"/>
+      <circle r="38" fill="#ffcf5e"/>
+      <path d="M0 -38A38 38 0 0 1 0 38Z" fill="#f5b63d" stroke="none"/>
+      <circle r="38" fill="url(#sun-grain)"/>
+    </g>
+    <!-- Paper clouds -->
+    <g transform="translate(24 58) scale(.76 .76)">
+      <path d="M0 41L2 31 12 24 24 23 30 11 45 2 61 1 78 7 86 21 99 22 110 29 114 38 126 39 134 46 132 54 13 54 3 49Z" fill="#adac9f" stroke="#574f48" stroke-width=".7"/>
+      <path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".7"/>
+      <path d="M41 -1L46 51H10L0 46 -3 36 1 26 9 21 20 20 27 8Z" fill="#d2c6a2" opacity=".38"/>
+      <path d="M44 0l3 51" stroke="#fff8e9" stroke-width="2"/>
+    </g>
+    <g transform="translate(362 34) scale(-.56 .56)">
+      <path d="M0 41L2 31 12 24 24 23 30 11 45 2 61 1 78 7 86 21 99 22 110 29 114 38 126 39 134 46 132 54 13 54 3 49Z" fill="#adac9f" stroke="#574f48" stroke-width=".7"/>
+      <path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".7"/>
+      <path d="M41 -1L46 51H10L0 46 -3 36 1 26 9 21 20 20 27 8Z" fill="#d2c6a2" opacity=".38"/>
+    </g>
+    <g transform="translate(838 72) scale(-1.02 1.02)">
+      <path d="M0 41L2 31 12 24 24 23 30 11 45 2 61 1 78 7 86 21 99 22 110 29 114 38 126 39 134 46 132 54 13 54 3 49Z" fill="#adac9f" stroke="#574f48" stroke-width=".7"/>
+      <path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".7"/>
+      <path d="M41 -1L46 51H10L0 46 -3 36 1 26 9 21 20 20 27 8Z" fill="#d2c6a2" opacity=".38"/>
+    </g>
+    <!-- Dashed flight trail -->
+    <path d="M-20 148C118 228 222 36 370 124S654 198 874 28" stroke="#fffae4" stroke-width="3" stroke-dasharray="8 7" fill="none" opacity=".82"/>
+  </svg>
+
+  <!-- Lower pop-up book horizon: peaks, teal hills, cloud bank, cream book leaf, red bookmark -->
+  <svg class="world-ground" viewBox="0 135 844 255" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="book-lines" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(27)">
+        <path d="M0 0V4" stroke="#292d36" stroke-opacity=".07"/>
+      </pattern>
+    </defs>
+    <!-- Folded snow-capped peaks -->
+    <g stroke="#424757" stroke-width=".75">
+      <g transform="translate(-95 162) scale(1.76 1.64)"><path d="M0 100L61 0 120 100Z" fill="#8ba4b2"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/><path fill="#c9c4b7" d="M61 1V44L67 32 85 41Z" stroke="none"/></g>
+      <g transform="translate(-9 202) scale(1.76 1.24)"><path d="M0 100L61 0 120 100Z" fill="#6e8da4"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(77 218) scale(1.76 1.08)"><path d="M0 100L61 0 120 100Z" fill="#93acb6"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(163 188) scale(1.76 1.38)"><path d="M0 100L61 0 120 100Z" fill="#8ba4b2"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(249 206) scale(1.76 1.2)"><path d="M0 100L61 0 120 100Z" fill="#6e8da4"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(421 208) scale(1.76 1.18)"><path d="M0 100L61 0 120 100Z" fill="#8ba4b2"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(507 175) scale(1.76 1.51)"><path d="M0 100L61 0 120 100Z" fill="#6e8da4"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(593 206) scale(1.76 1.2)"><path d="M0 100L61 0 120 100Z" fill="#93acb6"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/></g>
+      <g transform="translate(679 148) scale(1.76 1.78)"><path d="M0 100L61 0 120 100Z" fill="#8ba4b2"/><path d="M61 0L62 100H120Z" fill="#273559" opacity=".26" stroke="none"/><path fill="#f6efda" d="M36 41L61 0 85 41 67 32 61 44 53 31Z"/><path fill="#c9c4b7" d="M61 1V44L67 32 85 41Z" stroke="none"/></g>
+    </g>
+    <!-- Teal hills -->
+    <path fill="#588782" stroke="#375257" d="M0 246Q140 218 329 290Q622 200 844 268V344H0Z"/>
+    <!-- Lower cloud bank -->
+    <g transform="translate(-44 222) scale(1.62)"><path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".6"/></g>
+    <g transform="translate(154 270) scale(1.36)"><path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".6"/></g>
+    <g transform="translate(520 256) scale(1.24)"><path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".6"/></g>
+    <g transform="translate(744 216) scale(1.68)"><path d="M-3 36L1 26 9 21 20 20 27 8 41 -1 58 -2 75 4 83 18 96 19 107 26 111 35 123 36 131 43 129 51 10 51 0 46Z" fill="#fbf3de" stroke="#51483f" stroke-width=".6"/></g>
+    <!-- Horizontal open book floor -->
+    <path fill="#d1b88c" stroke="#544237" d="M0 302L365 314 422 322 485 314 844 302V390H0Z"/>
+    <path fill="#f5ebd2" stroke="#655946" d="M0 298L370 310 422 318 478 310 844 298V390H0Z"/>
+    <path fill="url(#book-lines)" d="M0 298L370 310 422 318 478 310 844 298V390H0Z"/>
+    <path d="M-3 306L359 318 422 326 489 318 850 306" stroke="#af9674" fill="none" stroke-dasharray="4 3"/>
+    <!-- Red bookmark ribbon -->
+    <path d="M416 314l12 2-7 74h-19Z" fill="#bd4134" stroke="#8e392b"/>
+    <path d="M420 317l-9 73" stroke="#ec6b53" stroke-width="2"/>
+  </svg>
+
+  <!-- Top torn-paper brand pill -->
+  <header class="brand-bar">
+    <a class="brand-pill" href="/pop-up-racers/" aria-label="Pop-Up Racers">
+      <!-- Origami fox racer emblem (geometric vector version of icon.png) -->
+      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" fill="#24434d"/>
+        <path d="M3 48L32 58 61 48 56 54 32 62 8 54Z" fill="#c9a548" stroke="#2d2a32" stroke-width="1.6"/>
+        <path d="M6 43L32 52 58 43 54 36 32 45 10 36Z" fill="#faf4e4" stroke="#2d2a32" stroke-width="1.5"/>
+        <path d="M28 59h8l1 5-5-2-5 2Z" fill="#d9483b"/>
+        <path d="M5 24L20 20 25 29 7 31 11 26Z" fill="#f2c14e" stroke="#2d2a32" stroke-width="1.6"/>
+        <path d="M10 37L14 29 28 29 33 33 55 35 60 41 56 46 13 46Z" fill="#d9483b" stroke="#2d2a32" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M12 41h46" stroke="#faf4e4" stroke-width="3.6"/>
+        <polygon points="22,6 26,18 18,20" fill="#e67832" stroke="#2d2a32" stroke-width="1.7" stroke-linejoin="round"/>
+        <polygon points="22,6 24,12.5 20,13.5" fill="#2d2a32"/>
+        <polygon points="35,5 39,18 31,17" fill="#e67832" stroke="#2d2a32" stroke-width="1.7" stroke-linejoin="round"/>
+        <polygon points="35,5 37.2,11.5 33,11" fill="#2d2a32"/>
+        <polygon points="21,16 32,12 40,18 38,29 24,29" fill="#e67832" stroke="#2d2a32" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="34,20 50,24 35,29" fill="#faf4e4" stroke="#2d2a32" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="46,22.8 50,24 46.5,26" fill="#2d2a32"/>
+        <circle cx="34.5" cy="19.5" r="2.5" fill="#2d2a32"/>
+        <circle cx="35.3" cy="18.8" r=".85" fill="#faf4e4"/>
+        <circle cx="35" cy="39.5" r="6.2" fill="#faf4e4" stroke="#2d2a32" stroke-width="1.6"/>
+        <path d="M35 36.2v6.6" stroke="#2d2a32" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="45" r="8.4" fill="#2d2a32"/>
+        <circle cx="20" cy="45" r="3.4" fill="#faf4e4"/>
+        <circle cx="50" cy="45.5" r="7.5" fill="#2d2a32"/>
+        <circle cx="50" cy="45.5" r="3" fill="#faf4e4"/>
+      </svg>
+      <span class="brand-name">Pop-Up Racers</span>
+    </a>
+  </header>
+
+  <!-- Main airmail invitation card -->
+  <main class="main">
+    <div class="card-wrap">
+      <div class="flap-back" aria-hidden="true"></div>
+      <div class="tape" aria-hidden="true"></div>
+
+      <!-- Folded red paper plane (from onlineArt.js plane(0)) -->
+      <svg class="plane-accent" viewBox="0 0 200 88" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#342e35" stroke-linejoin="round" stroke-width="1.6">
+          <path fill="#2d2a32" opacity=".38" d="M8 13L198 22 62 83 53 58 20 60 46 36Z"/>
+          <path d="M3 7L195 17 59 77 47 32Z" fill="#fffae7"/>
+          <path d="M47 32L195 17 59 77Z" fill="#bba984"/>
+          <path d="M59 77L195 17 69 51Z" fill="#887457"/>
+          <path d="M16 56L51 23 195 17Z" fill="#da4939"/>
+          <path d="M24 52L51 26 186 18" fill="none" stroke="#fff4d9" stroke-width="2.4" stroke-dasharray="8 5"/>
+          <path d="M140 14L194 17 153 35 158 26Z" fill="#da4939"/>
+        </g>
+      </svg>
+
+      <section class="mailcard" aria-labelledby="kicker-heading">
+        <!-- Perforated postage stamp with origami fox racer -->
+        <div class="stamp-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" fill="#24434d"/>
+            <path d="M3 48L32 58 61 48 56 54 32 62 8 54Z" fill="#c9a548" stroke="#2d2a32" stroke-width="1.6"/>
+            <path d="M6 43L32 52 58 43 54 36 32 45 10 36Z" fill="#faf4e4" stroke="#2d2a32" stroke-width="1.5"/>
+            <path d="M5 24L20 20 25 29 7 31 11 26Z" fill="#f2c14e" stroke="#2d2a32" stroke-width="1.6"/>
+            <path d="M10 37L14 29 28 29 33 33 55 35 60 41 56 46 13 46Z" fill="#d9483b" stroke="#2d2a32" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M12 41h46" stroke="#faf4e4" stroke-width="3.6"/>
+            <polygon points="22,6 26,18 18,20" fill="#e67832" stroke="#2d2a32" stroke-width="1.7" stroke-linejoin="round"/>
+            <polygon points="22,6 24,12.5 20,13.5" fill="#2d2a32"/>
+            <polygon points="35,5 39,18 31,17" fill="#e67832" stroke="#2d2a32" stroke-width="1.7" stroke-linejoin="round"/>
+            <polygon points="35,5 37.2,11.5 33,11" fill="#2d2a32"/>
+            <polygon points="21,16 32,12 40,18 38,29 24,29" fill="#e67832" stroke="#2d2a32" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="34,20 50,24 35,29" fill="#faf4e4" stroke="#2d2a32" stroke-width="1.6" stroke-linejoin="round"/>
+            <polygon points="46,22.8 50,24 46.5,26" fill="#2d2a32"/>
+            <circle cx="34.5" cy="19.5" r="2.5" fill="#2d2a32"/>
+            <circle cx="35.3" cy="18.8" r=".85" fill="#faf4e4"/>
+            <circle cx="35" cy="39.5" r="6.2" fill="#faf4e4" stroke="#2d2a32" stroke-width="1.6"/>
+            <path d="M35 36.2v6.6" stroke="#2d2a32" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="45" r="8.4" fill="#2d2a32"/>
+            <circle cx="20" cy="45" r="3.4" fill="#faf4e4"/>
+            <circle cx="50" cy="45.5" r="7.5" fill="#2d2a32"/>
+            <circle cx="50" cy="45.5" r="3" fill="#faf4e4"/>
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <div class="invite-top-row">
+            <div class="invite-head">
+              <!-- Airmail envelope from onlineArt.js (open=true, red seal) -->
+              <svg class="envelope-art" viewBox="0 -38 172 153" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <g stroke-linejoin="round" stroke-width="1.8" stroke="#443c3a">
+                  <path d="M8 19H167V110H8Z" fill="#2d2a32" opacity=".36"/>
+                  <path d="M4 14H162V105H4Z" fill="#e1d1aa"/>
+                  <path fill="#c4ae8c" d="M4 14L83 -34 162 14Z"/>
+                  <path d="M4 105L84 44 162 105Z" fill="#f8efd6"/>
+                  <path d="M4 14L83 75 162 14Z" fill="#fff7e1"/>
+                  <path d="M9 20H157M9 99H157" stroke="#ce5542" stroke-width="5" stroke-dasharray="11 17"/>
+                  <path d="M23 20H157M23 99H157" stroke="#597797" stroke-width="5" stroke-dasharray="11 17"/>
+                  <circle cx="83" cy="65" r="22" fill="#da4939"/>
+                  <path id="seal-mark" d="M71 65h24m-12-12v24" stroke="#fffae6" stroke-width="6"/>
+                </g>
+              </svg>
+
+              <div class="code-section is-centered" id="code-block">
+                <h1 class="kicker" id="kicker-heading">YOU'RE INVITED</h1>
+
+                <!-- Valid room code one-tap copy button -->
+                <button type="button" class="code-btn" id="copy-code-btn" hidden>
+                  <span class="code-digits" id="code-digits" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </span>
+                  <span class="copy-pill" id="copy-pill">
+                    <svg id="copy-ico" viewBox="0 0 30 30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M11 10h15v17H11zM5 19H3V3h15v2" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg id="tick-ico" viewBox="0 0 30 30" aria-hidden="true" hidden xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 15l8 9L27 5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span id="copy-label">Copy code</span>
+                  </span>
+                </button>
+
+                <!-- Invalid / missing code title -->
+                <p class="nocode-title" id="nocode-title" hidden>NO ROOM CODE</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clipboard refusal fallback -->
+          <div class="fallback-box" id="fallback-box" hidden>
+            <label for="fallback-input" id="fallback-label">Copy manually:</label>
+            <input type="text" id="fallback-input" class="fallback-input" readonly>
+          </div>
+
+          <p class="subtitle" id="subtitle-text"></p>
+
+          <hr class="divider">
+
+          <!-- Platform notice for Computer / Android -->
+          <div class="platform-note" id="platform-note" hidden>
+            <strong id="platform-title"></strong>
+            <span id="platform-body"></span>
+          </div>
+
+          <!-- Action buttons (no dead buttons on any platform) -->
+          <div class="actions" id="actions">
+            <!-- Primary action: Open in game (iOS + valid code) -->
+            <a class="btn btn-primary" id="btn-open" href="#" hidden>
+              <svg viewBox="0 0 30 30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 4l11 11-11 11" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="btn-open-label"></span>
+            </a>
+
+            <!-- Copy invite link button (Desktop / Android with valid code) -->
+            <button type="button" class="btn btn-primary" id="btn-copy-link" hidden>
+              <svg id="link-copy-ico" viewBox="0 0 30 30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 10h15v17H11zM5 19H3V3h15v2" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <svg id="link-tick-ico" viewBox="0 0 30 30" aria-hidden="true" hidden xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 15l8 9L27 5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="btn-copy-link-label"></span>
+            </button>
+
+            <!-- App Store link (iOS & Desktop) -->
+            <a class="btn btn-secondary" id="btn-store" href="https://apps.apple.com/app/id6848631227" rel="noopener" hidden>
+              <svg viewBox="0 0 30 30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 4v15m-6-6 6 6 6-6M5 23h20" stroke="currentColor" stroke-width="3.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="btn-store-label"></span>
+            </a>
+
+            <!-- About link (Android) -->
+            <a class="btn btn-secondary" id="btn-about" href="/pop-up-racers/" hidden>
+              <svg viewBox="0 0 30 30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 11L28 3 20 27 14 17 2 11ZM14 17L28 3" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="btn-about-label"></span>
+            </a>
+          </div>
+
+          <p class="hint-line" id="hint-line" hidden>
+            <span id="hint-prefix"></span>
+            <strong id="hint-path"></strong>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a id="foot-home" href="/pop-up-racers/">Pop-Up Racers</a>
+    <a id="foot-privacy" href="/pop-up-racers/privacy/">Privacy</a>
+  </footer>
+
+  <div class="sr-only" id="live-status" aria-live="polite" aria-atomic="true"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var STORE_URL = 'https://apps.apple.com/app/id6848631227';
+
+  var COPY = {
+    tr: {
+      lang: 'tr',
+      title: 'Pop-Up Racers — Yarış Daveti',
+      kickerValid: 'DAVET GELDİ',
+      kickerInvalid: 'POP-UP RACERS',
+      nocodeTitle: 'KOD EKSİK',
+      subtitleValid: 'Arkadaşın seni yarışa çağırıyor.',
+      subtitleInvalid: 'Bu bağlantıda geçerli bir oda kodu yok. Arkadaşından yeni bir davet bağlantısı iste.',
+      copyCode: 'Kodu kopyala',
+      copied: 'Kopyalandı!',
+      copyCodeAria: function(c){ return 'Oda kodu ' + c + ', kopyalamak için dokun'; },
+      openGame: 'Oyunda aç',
+      getApp: "App Store'dan indir",
+      viewApp: "App Store'da gör",
+      copyLink: 'Bağlantıyı kopyala',
+      linkCopied: 'Bağlantı kopyalandı!',
+      aboutGame: 'Oyuna göz at',
+      hintInstallPrefix: 'İndirdikten sonra kodu şuraya gir: ',
+      hintDesktopPrefix: 'Oyunda kod yeri: ',
+      hintNoCodePrefix: 'Yeni kodu alınca oyunda: ',
+      menuPath: 'Arkadaşlarınla yarış > Odaya katıl',
+      iosOnlyTitle: "Pop-Up Racers şimdilik yalnız iPhone'da.",
+      desktopBody: "Yarışa katılmak için bu bağlantıyı iPhone'unda aç.",
+      desktopNoCodeBody: "Yeni bağlantıyı iPhone'unda açabilirsin.",
+      androidBody: "Bir iPhone'un varsa bu bağlantıyı orada açabilirsin.",
+      androidNoCodeBody: "Bir iPhone'un varsa yeni bağlantıyı orada açabilirsin.",
+      fallbackCode: 'Kopyalama engellendi — kodu seç:',
+      fallbackLink: 'Kopyalama engellendi — bağlantıyı seç:',
+      privacyText: 'Gizlilik',
+      privacyHref: '/pop-up-racers/gizlilik/'
+    },
+    en: {
+      lang: 'en',
+      title: 'Pop-Up Racers — Race Invite',
+      kickerValid: "YOU'RE INVITED",
+      kickerInvalid: 'POP-UP RACERS',
+      nocodeTitle: 'NO ROOM CODE',
+      subtitleValid: 'Your friend invited you to race.',
+      subtitleInvalid: "This link doesn't have a valid room code. Ask your friend for a new invite link.",
+      copyCode: 'Copy code',
+      copied: 'Copied!',
+      copyCodeAria: function(c){ return 'Room code ' + c + ', tap to copy'; },
+      openGame: 'Open in game',
+      getApp: 'Get on the App Store',
+      viewApp: 'View on App Store',
+      copyLink: 'Copy invite link',
+      linkCopied: 'Link copied!',
+      aboutGame: 'About the game',
+      hintInstallPrefix: 'After installing, enter this code in ',
+      hintDesktopPrefix: 'In the game: ',
+      hintNoCodePrefix: 'Once you have a code: ',
+      menuPath: 'Race with friends > Join room',
+      iosOnlyTitle: 'Pop-Up Racers is on iPhone for now.',
+      desktopBody: 'Open this link on your iPhone to join the race.',
+      desktopNoCodeBody: 'Open the new invite link on your iPhone.',
+      androidBody: 'If you have an iPhone nearby, open this link there.',
+      androidNoCodeBody: 'If you have an iPhone nearby, open the new link there.',
+      fallbackCode: 'Clipboard blocked — select to copy:',
+      fallbackLink: 'Clipboard blocked — select link:',
+      privacyText: 'Privacy',
+      privacyHref: '/pop-up-racers/privacy/'
+    }
+  };
+
+  function detectLang(){
+    var primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return /^tr(?:-|_|$)/i.test(primary) ? 'tr' : 'en';
+  }
+
+  function detectPlatform(){
+    var ua = navigator.userAgent || '';
+    var plat = navigator.platform || '';
+    var touch = navigator.maxTouchPoints || 0;
+    if(/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if((plat === 'MacIntel' || /Macintosh/i.test(ua)) && touch > 1) return 'ios';
+    if(/Android/i.test(ua)) return 'android';
+    return 'desktop';
+  }
+
+  function readRoomCode(){
+    var hash = window.location.hash || '';
+    var raw = hash.charAt(0) === '#' ? hash.slice(1) : hash;
+    return /^\d{6}$/.test(raw) ? raw : null;
+  }
+
+  function el(id){ return document.getElementById(id); }
+
+  var els = {
+    kicker: el('kicker-heading'),
+    codeBlock: el('code-block'),
+    copyCodeBtn: el('copy-code-btn'),
+    codeDigits: el('code-digits'),
+    copyIco: el('copy-ico'),
+    tickIco: el('tick-ico'),
+    copyLabel: el('copy-label'),
+    nocodeTitle: el('nocode-title'),
+    fallbackBox: el('fallback-box'),
+    fallbackLabel: el('fallback-label'),
+    fallbackInput: el('fallback-input'),
+    subtitle: el('subtitle-text'),
+    platformNote: el('platform-note'),
+    platformTitle: el('platform-title'),
+    platformBody: el('platform-body'),
+    btnOpen: el('btn-open'),
+    btnOpenLabel: el('btn-open-label'),
+    btnCopyLink: el('btn-copy-link'),
+    linkCopyIco: el('link-copy-ico'),
+    linkTickIco: el('link-tick-ico'),
+    btnCopyLinkLabel: el('btn-copy-link-label'),
+    btnStore: el('btn-store'),
+    btnStoreLabel: el('btn-store-label'),
+    btnAbout: el('btn-about'),
+    btnAboutLabel: el('btn-about-label'),
+    hintLine: el('hint-line'),
+    hintPrefix: el('hint-prefix'),
+    hintPath: el('hint-path'),
+    footPrivacy: el('foot-privacy'),
+    liveStatus: el('live-status')
+  };
+
+  var digitSpans = els.codeDigits.querySelectorAll('span');
+  var currentCode = null;
+  var currentDict = COPY[detectLang()];
+  var currentPlatform = detectPlatform();
+  var codeTimer = null;
+  var linkTimer = null;
+
+  function announce(msg){
+    els.liveStatus.textContent = '';
+    setTimeout(function(){ els.liveStatus.textContent = msg; }, 20);
+  }
+
+  function resetCopyUI(){
+    if(codeTimer){ clearTimeout(codeTimer); codeTimer = null; }
+    if(linkTimer){ clearTimeout(linkTimer); linkTimer = null; }
+    els.copyCodeBtn.classList.remove('is-copied');
+    els.copyIco.hidden = false;
+    els.tickIco.hidden = true;
+    els.copyLabel.textContent = currentDict.copyCode;
+
+    els.btnCopyLink.classList.remove('btn-copied');
+    els.linkCopyIco.hidden = false;
+    els.linkTickIco.hidden = true;
+    els.btnCopyLinkLabel.textContent = currentDict.copyLink;
+
+    els.fallbackBox.hidden = true;
+  }
+
+  function showManualFallback(text, isLink){
+    els.fallbackLabel.textContent = isLink ? currentDict.fallbackLink : currentDict.fallbackCode;
+    els.fallbackInput.value = text;
+    els.fallbackInput.style.width = isLink ? 'min(100%, 260px)' : '118px';
+    els.fallbackInput.style.fontSize = isLink ? '13px' : '18px';
+    els.fallbackInput.style.letterSpacing = isLink ? '0' : '2px';
+    els.fallbackBox.hidden = false;
+    try {
+      els.fallbackInput.focus();
+      els.fallbackInput.select();
+      els.fallbackInput.setSelectionRange(0, text.length);
+    } catch (_) {}
+    announce(els.fallbackLabel.textContent + ' ' + text);
+  }
+
+  function execCopyFallback(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function copyText(text, onSuccess, isLink){
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      navigator.clipboard.writeText(text).then(function(){
+        els.fallbackBox.hidden = true;
+        onSuccess();
+      }, function(){
+        if(execCopyFallback(text)){
+          els.fallbackBox.hidden = true;
+          onSuccess();
+        } else {
+          showManualFallback(text, isLink);
+        }
+      });
+    } else {
+      if(execCopyFallback(text)){
+        els.fallbackBox.hidden = true;
+        onSuccess();
+      } else {
+        showManualFallback(text, isLink);
+      }
+    }
+  }
+
+  function handleCopyCode(){
+    if(!currentCode) return;
+    copyText(currentCode, function(){
+      if(codeTimer) clearTimeout(codeTimer);
+      els.copyCodeBtn.classList.add('is-copied');
+      els.copyIco.hidden = true;
+      els.tickIco.hidden = false;
+      els.copyLabel.textContent = currentDict.copied;
+      announce(currentDict.copied);
+      codeTimer = setTimeout(function(){
+        els.copyCodeBtn.classList.remove('is-copied');
+        els.copyIco.hidden = false;
+        els.tickIco.hidden = true;
+        els.copyLabel.textContent = currentDict.copyCode;
+      }, 2400);
+    }, false);
+  }
+
+  function handleCopyLink(){
+    var url = window.location.href;
+    copyText(url, function(){
+      if(linkTimer) clearTimeout(linkTimer);
+      els.btnCopyLink.classList.add('btn-copied');
+      els.linkCopyIco.hidden = true;
+      els.linkTickIco.hidden = false;
+      els.btnCopyLinkLabel.textContent = currentDict.linkCopied;
+      announce(currentDict.linkCopied);
+      linkTimer = setTimeout(function(){
+        els.btnCopyLink.classList.remove('btn-copied');
+        els.linkCopyIco.hidden = false;
+        els.linkTickIco.hidden = true;
+        els.btnCopyLinkLabel.textContent = currentDict.copyLink;
+      }, 2400);
+    }, true);
+  }
+
+  function render(){
+    currentDict = COPY[detectLang()];
+    currentPlatform = detectPlatform();
+    currentCode = readRoomCode();
+
+    document.documentElement.lang = currentDict.lang;
+    document.title = currentDict.title;
+
+    els.footPrivacy.textContent = currentDict.privacyText;
+    els.footPrivacy.setAttribute('href', currentDict.privacyHref);
+
+    resetCopyUI();
+
+    // Hide all conditional blocks first
+    els.copyCodeBtn.hidden = true;
+    els.nocodeTitle.hidden = true;
+    els.platformNote.hidden = true;
+    els.btnOpen.hidden = true;
+    els.btnCopyLink.hidden = true;
+    els.btnStore.hidden = true;
+    els.btnAbout.hidden = true;
+    els.hintLine.hidden = true;
+
+    els.btnStore.setAttribute('href', STORE_URL);
+
+    if(currentCode){
+      els.kicker.textContent = currentDict.kickerValid;
+      els.subtitle.textContent = currentDict.subtitleValid;
+      els.copyCodeBtn.hidden = false;
+      els.copyCodeBtn.setAttribute('aria-label', currentDict.copyCodeAria(currentCode));
+      for(var i = 0; i < 6; i++){
+        digitSpans[i].textContent = currentCode.charAt(i);
+      }
+
+      if(currentPlatform === 'ios'){
+        els.btnOpen.hidden = false;
+        els.btnOpen.setAttribute('href', 'popupracers://join/' + currentCode);
+        els.btnOpenLabel.textContent = currentDict.openGame;
+
+        els.btnStore.hidden = false;
+        els.btnStore.className = 'btn btn-secondary';
+        els.btnStoreLabel.textContent = currentDict.getApp;
+
+        els.hintLine.hidden = false;
+        els.hintPrefix.textContent = currentDict.hintInstallPrefix;
+        els.hintPath.textContent = currentDict.menuPath;
+      } else if(currentPlatform === 'desktop'){
+        els.platformNote.hidden = false;
+        els.platformTitle.textContent = currentDict.iosOnlyTitle;
+        els.platformBody.textContent = currentDict.desktopBody;
+
+        els.btnCopyLink.hidden = false;
+        els.btnCopyLinkLabel.textContent = currentDict.copyLink;
+
+        els.btnStore.hidden = false;
+        els.btnStore.className = 'btn btn-secondary';
+        els.btnStoreLabel.textContent = currentDict.viewApp;
+
+        els.hintLine.hidden = false;
+        els.hintPrefix.textContent = currentDict.hintDesktopPrefix;
+        els.hintPath.textContent = currentDict.menuPath;
+      } else {
+        // Android
+        els.platformNote.hidden = false;
+        els.platformTitle.textContent = currentDict.iosOnlyTitle;
+        els.platformBody.textContent = currentDict.androidBody;
+
+        els.btnCopyLink.hidden = false;
+        els.btnCopyLinkLabel.textContent = currentDict.copyLink;
+
+        els.btnAbout.hidden = false;
+        els.btnAboutLabel.textContent = currentDict.aboutGame;
+      }
+    } else {
+      // Missing or invalid code
+      els.kicker.textContent = currentDict.kickerInvalid;
+      els.nocodeTitle.hidden = false;
+      els.nocodeTitle.textContent = currentDict.nocodeTitle;
+      els.subtitle.textContent = currentDict.subtitleInvalid;
+
+      for(var j = 0; j < 6; j++){
+        digitSpans[j].textContent = '';
+      }
+
+      if(currentPlatform === 'ios'){
+        els.btnStore.hidden = false;
+        els.btnStore.className = 'btn btn-primary';
+        els.btnStoreLabel.textContent = currentDict.getApp;
+
+        els.hintLine.hidden = false;
+        els.hintPrefix.textContent = currentDict.hintNoCodePrefix;
+        els.hintPath.textContent = currentDict.menuPath;
+      } else if(currentPlatform === 'desktop'){
+        els.platformNote.hidden = false;
+        els.platformTitle.textContent = currentDict.iosOnlyTitle;
+        els.platformBody.textContent = currentDict.desktopNoCodeBody;
+
+        els.btnStore.hidden = false;
+        els.btnStore.className = 'btn btn-primary';
+        els.btnStoreLabel.textContent = currentDict.viewApp;
+      } else {
+        // Android
+        els.platformNote.hidden = false;
+        els.platformTitle.textContent = currentDict.iosOnlyTitle;
+        els.platformBody.textContent = currentDict.androidNoCodeBody;
+
+        els.btnAbout.hidden = false;
+        els.btnAbout.className = 'btn btn-gold';
+        els.btnAboutLabel.textContent = currentDict.aboutGame;
+      }
+    }
+  }
+
+  els.copyCodeBtn.addEventListener('click', handleCopyCode);
+  els.btnCopyLink.addEventListener('click', handleCopyLink);
+  els.fallbackInput.addEventListener('click', function(){
+    try { this.select(); } catch (_) {}
+  });
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>
